@@ -72,6 +72,32 @@ describe('Claude Code 통합 설정', () => {
     await expect(stat(skillPath)).rejects.toThrow();
   });
 
+  it('재설치할 때 같은 그룹에 있는 다른 훅을 보존한다', async () => {
+    const { settingsPath, skillPath } = await paths();
+    await writeFile(
+      settingsPath,
+      JSON.stringify({
+        hooks: {
+          Stop: [
+            {
+              matcher: 'test',
+              hooks: [
+                { type: 'command', command: 'complex-prompt hook stop --claude' },
+                { type: 'command', command: 'other stop' },
+              ],
+            },
+          ],
+        },
+      }),
+    );
+    await installClaudeIntegration({ settingsPath, skillPath });
+    const settings = JSON.parse(await readFile(settingsPath, 'utf8'));
+    expect(settings.hooks.Stop[0]).toEqual({
+      matcher: 'test',
+      hooks: [{ type: 'command', command: 'other stop' }],
+    });
+  });
+
   it('패키지 소유가 아닌 스킬 파일은 덮어쓰지 않는다', async () => {
     const { settingsPath, skillPath } = await paths();
     await installClaudeIntegration({ settingsPath, skillPath });

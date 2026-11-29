@@ -151,9 +151,13 @@ export async function removeClaudeIntegration(
 }
 
 function upsertHook(value: unknown, command: string, marker: string): unknown[] {
-  const groups = parseHookGroupList(value).filter(
-    (group) => !containsOwnCommand(group, command, marker),
-  );
+  const groups = parseHookGroupList(value)
+    .map((group) =>
+      containsOwnCommand(group, command, marker)
+        ? removeOwnCommands(group, command, marker)
+        : group,
+    )
+    .filter((group) => group !== undefined);
   groups.push({
     hooks: [
       {

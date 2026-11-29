@@ -50,5 +50,11 @@ describe('공급자별 마지막 응답 읽기', () => {
     expect(
       sanitizeClaudeAssistantMessage(`${body}\n<system-reminder>secret</system-reminder>`),
     ).toBe(body);
+    expect(sanitizeClaudeAssistantMessage(`${body}\n\nToday's date is 2026-11-29.\n`)).toBe(body);
+    expect(
+      sanitizeClaudeAssistantMessage(
+        "Today's date is 2026-11-29.\nThis line is part of the answer.",
+      ),
+    ).toBe("Today's date is 2026-11-29.\nThis line is part of the answer.");
   });
 });

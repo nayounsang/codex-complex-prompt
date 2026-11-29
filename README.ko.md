@@ -2,7 +2,7 @@
 
 [English](README.md) · **한국어**
 
-> **Codex CLI 전용 도구입니다.** Codex App에서는 동작을 보장하지 않습니다.
+> **Codex CLI와 Claude Code용 도구입니다.** Codex App에서는 동작을 보장하지 않습니다.
 
 복잡한 작업이나 리서치·문서 작성 요청을 브라우저 에디터에서 작성 및 확인하고, Codex의 피드백을 반영해 검토한 뒤 실행할 수 있습니다. Notion과 비슷한 그림을 그리고 이미지도 함께 보는 마크다운 에디터를 제공합니다.
 
@@ -36,7 +36,7 @@ npx @codex-complex-prompt/cli-bridge hook install
 npx @codex-complex-prompt/cli-bridge hook install --claude
 ```
 
-`~/.claude/settings.json`(또는 `$CLAUDE_CONFIG_DIR/settings.json`)에 `UserPromptSubmit`·`Stop` 훅을 추가하고 `~/.claude/skills`에 `/complex-prompt` 스킬을 설치합니다. Claude Code를 재시작한 뒤 `/complex-prompt <요청>`으로 사용합니다. 제거는 `hook remove --claude`로 합니다.
+`~/.claude/settings.json`(또는 `$CLAUDE_CONFIG_DIR/settings.json`)에 `UserPromptSubmit`·`Stop` 훅을 추가하고 해당 `skills` 디렉터리에 `/complex-prompt` 스킬을 설치합니다. Claude Code를 재시작한 뒤 `/complex-prompt <요청>`으로 사용합니다. 제거는 `npx @codex-complex-prompt/cli-bridge hook remove --claude`로 합니다.
 
 ### 스킬 사용법
 
