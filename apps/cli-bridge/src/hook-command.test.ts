@@ -64,7 +64,9 @@ describe('hook command dispatch', () => {
 
     await expect(runHookCommand(['hook', 'prompt'])).resolves.toBe(true);
 
-    expect(runCodexUserPromptHook).toHaveBeenCalledWith('{"hook_event_name":"UserPromptSubmit"}');
+    expect(runCodexUserPromptHook).toHaveBeenCalledWith('{"hook_event_name":"UserPromptSubmit"}', {
+      provider: expect.objectContaining({ id: 'codex' }),
+    });
     expect(write).toHaveBeenCalledWith('{"continue":true}\n');
   });
 

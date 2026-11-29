@@ -16,6 +16,7 @@ import {
   hookWindowsCommand,
 } from '../../../shared/hook-commands.js';
 import type { HookProviderAdapter } from '../hook-provider.js';
+import { loadCodexFeedbackModelCatalog } from './codex-model-catalog.js';
 
 export const codexProvider: HookProviderAdapter = {
   id: 'codex',
@@ -83,4 +84,12 @@ export const codexProvider: HookProviderAdapter = {
   /* c8 ignore stop */
   // Codex returns clean responses, so they pass through unchanged.
   readLastAssistantMessage: (input) => Promise.resolve(input.last_assistant_message ?? undefined),
+  feedbackSubagent: {
+    loadModelCatalog: loadCodexFeedbackModelCatalog,
+    buildSpawnInstruction: (feedbackModel) =>
+      'Use the default general-purpose subagent for this feedback submission.' +
+      (feedbackModel === undefined
+        ? ''
+        : ` Spawn the subagent with model ${feedbackModel.model} and reasoning effort ${feedbackModel.reasoningEffort}.`),
+  },
 };

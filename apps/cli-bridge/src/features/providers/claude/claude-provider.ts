@@ -12,6 +12,7 @@ import {
 } from './claude-config.js';
 import { sanitizeClaudeAssistantMessage } from './claude-message-sanitizer.js';
 import { readLastAssistantMessage } from './claude-transcript.js';
+import { CLAUDE_FEEDBACK_MODEL_CATALOG } from './claude-model-catalog.js';
 
 export const CLAUDE_PROVIDER_FLAG = '--claude';
 
@@ -19,8 +20,11 @@ export const CLAUDE_PROVIDER_FLAG = '--claude';
 function hookCommands(): { readonly command: string; readonly stopCommand: string } {
   const flag = ` ${CLAUDE_PROVIDER_FLAG}`;
   return process.platform === 'win32'
-    ? { command: hookWindowsCommand('prompt'), stopCommand: hookWindowsCommand(`stop${flag}`) }
-    : { command: hookPromptCommand(), stopCommand: `${hookStopCommand()}${flag}` };
+    ? {
+        command: hookWindowsCommand(`prompt${flag}`),
+        stopCommand: hookWindowsCommand(`stop${flag}`),
+      }
+    : { command: `${hookPromptCommand()}${flag}`, stopCommand: `${hookStopCommand()}${flag}` };
 }
 
 function toSetupResult(result: ClaudeConfigResult): ProviderSetupResult {
@@ -62,5 +66,13 @@ export const claudeProvider: HookProviderAdapter = {
     return message === undefined || message === null
       ? undefined
       : sanitizeClaudeAssistantMessage(message);
+  },
+  feedbackSubagent: {
+    loadModelCatalog: () => Promise.resolve(CLAUDE_FEEDBACK_MODEL_CATALOG),
+    buildSpawnInstruction: (feedbackModel) =>
+      'Use the Agent tool with subagent_type "general-purpose" for this feedback submission.' +
+      (feedbackModel === undefined
+        ? ''
+        : ` Pass model "${feedbackModel.model}" and effort "${feedbackModel.reasoningEffort}" to the Agent tool.`),
   },
 };

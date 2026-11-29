@@ -17,7 +17,7 @@ export async function runHookCommand(rawArgs: readonly string[]): Promise<boolea
   const { provider, rest: args } = selectHookProvider(rawArgs);
   if (args[0] === 'hook' && args[1] === 'prompt' && args.length === 2) {
     const input = await readStdin();
-    const result = await runCodexUserPromptHook(input);
+    const result = await runCodexUserPromptHook(input, { provider });
     process.stdout.write(`${JSON.stringify(result)}\n`);
     return true;
   }

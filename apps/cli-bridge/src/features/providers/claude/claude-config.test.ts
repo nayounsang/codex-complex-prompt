@@ -53,7 +53,7 @@ describe('Claude Code 통합 설정', () => {
       'complex-prompt hook stop --claude',
     ]);
     expect(written.hooks['UserPromptSubmit']?.[0]?.hooks[0]).toMatchObject({
-      command: 'complex-prompt hook prompt',
+      command: 'complex-prompt hook prompt --claude',
       timeout: CODEX_HOOK_TIMEOUT_SECONDS,
     });
     expect(await readFile(skillPath, 'utf8')).toBe(CLAUDE_COMPLEX_SKILL_CONTENT);

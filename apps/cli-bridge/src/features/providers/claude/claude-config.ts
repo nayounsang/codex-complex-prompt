@@ -71,7 +71,7 @@ export async function installClaudeIntegration(
 ): Promise<ClaudeConfigResult> {
   const settingsPath = options.settingsPath ?? defaultClaudeSettingsPath();
   const skillPath = options.skillPath ?? defaultClaudeSkillPath();
-  const command = options.command ?? 'complex-prompt hook prompt';
+  const command = options.command ?? 'complex-prompt hook prompt --claude';
   const stopCommand = options.stopCommand ?? 'complex-prompt hook stop --claude';
 
   const currentSkill = await readOptionalFile(skillPath);
@@ -114,7 +114,7 @@ export async function removeClaudeIntegration(
 ): Promise<ClaudeConfigResult> {
   const settingsPath = options.settingsPath ?? defaultClaudeSettingsPath();
   const skillPath = options.skillPath ?? defaultClaudeSkillPath();
-  const command = options.command ?? 'complex-prompt hook prompt';
+  const command = options.command ?? 'complex-prompt hook prompt --claude';
   const stopCommand = options.stopCommand ?? 'complex-prompt hook stop --claude';
 
   const settings = await readSettings(settingsPath);

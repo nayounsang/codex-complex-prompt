@@ -66,10 +66,10 @@ export function FeedbackSettingsDialog({
                 menuPlacement="auto"
               />
               {feedbackModelCatalogLoading ? (
-                <span className="settings-field-hint">Loading model choices from Codex…</span>
+                <span className="settings-field-hint">Loading model choices…</span>
               ) : feedbackModelOptions.length === 1 ? (
                 <span className="settings-field-hint">
-                  Model choices are unavailable from the current Codex runtime.
+                  Model choices are unavailable from the current agent runtime.
                 </span>
               ) : null}
             </label>

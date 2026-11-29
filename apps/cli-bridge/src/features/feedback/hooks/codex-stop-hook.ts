@@ -26,7 +26,7 @@ export interface RunCodexStopHookOptions {
   readonly timeoutMs?: number;
   readonly feedbackLoopStateStore?: FeedbackLoopStateStore;
   /** Platform that sent the Stop hook; defaults to Codex. */
-  readonly provider?: Pick<HookProviderAdapter, 'readLastAssistantMessage'>;
+  readonly provider?: Pick<HookProviderAdapter, 'readLastAssistantMessage' | 'feedbackSubagent'>;
 }
 
 interface BrowserSubmission extends FeedbackSubagentContext {
@@ -77,6 +77,7 @@ export async function runCodexStopHook(
     ...options.bridgeOptions,
     initialMarkdown: markdown,
     feedbackLoop: true,
+    loadFeedbackModelCatalog: provider.feedbackSubagent.loadModelCatalog,
     ...(projectDirectory === undefined || projectDirectory.trim() === ''
       ? {}
       : { projectDirectory }),
@@ -118,7 +119,7 @@ export async function runCodexStopHook(
     }
     return {
       decision: 'block',
-      reason: buildContinuationPrompt(submission),
+      reason: buildContinuationPrompt(submission, provider.feedbackSubagent),
     };
   } catch (error) {
     await stateStore.clear(input.session_id);
@@ -130,13 +131,17 @@ export async function runCodexStopHook(
   }
 }
 
-function buildContinuationPrompt(submission: BrowserSubmission): string {
+function buildContinuationPrompt(
+  submission: BrowserSubmission,
+  subagent: HookProviderAdapter['feedbackSubagent'],
+): string {
   if (submission.mode === 'feedback') {
     return (
       "The user selected AI Feedback, not Submit. Apply the user's browser feedback using the instructions below.\n\n" +
       buildCodexFeedbackSubmissionInstruction(
         submission.sendFeedbackToSubagent,
         submission.feedbackModel,
+        subagent,
       ) +
       submission.prompt
     );

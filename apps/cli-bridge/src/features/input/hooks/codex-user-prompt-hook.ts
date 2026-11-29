@@ -13,6 +13,8 @@ import {
   type FeedbackLoopStateStore,
 } from '../../feedback/state/feedback-loop-state.js';
 import { startCliBridge, type CliBridgeOptions } from '../../../index.js';
+import { codexProvider } from '../../providers/codex/codex-provider.js';
+import type { HookProviderAdapter } from '../../providers/hook-provider.js';
 
 export interface CodexUserPromptHookOutput {
   readonly continue: true;
@@ -28,6 +30,8 @@ export interface RunCodexUserPromptHookOptions {
   readonly timeoutMs?: number;
   readonly signal?: AbortSignal;
   readonly feedbackLoopStateStore?: FeedbackLoopStateStore;
+  /** Platform that sent the hook; defaults to Codex. */
+  readonly provider?: Pick<HookProviderAdapter, 'feedbackSubagent'>;
 }
 
 interface BrowserPromptSubmission extends FeedbackSubagentContext {
@@ -79,7 +83,9 @@ export async function runCodexUserPromptHook(
     resolveSubmission = resolve;
   });
   const feedbackLoopState = options.feedbackLoopStateStore ?? createFeedbackLoopStateStore();
+  const { feedbackSubagent } = options.provider ?? codexProvider;
   const bridge = await startCliBridge({
+    loadFeedbackModelCatalog: feedbackSubagent.loadModelCatalog,
     ...options.bridgeOptions,
     initialMarkdown,
     ...(input.cwd === undefined || input.cwd.trim() === ''
@@ -135,6 +141,7 @@ export async function runCodexUserPromptHook(
             ? buildCodexFeedbackSubmissionInstruction(
                 submission.sendFeedbackToSubagent,
                 submission.feedbackModel,
+                feedbackSubagent,
               ) + command
             : input.permission_mode === 'plan'
               ? 'Plan Mode is active and the user selected Submit. Treat the following command as a request to prepare an implementation plan only. Do not edit files or carry out the plan. Once the plan is ready, call ExitPlanMode to present it for user approval.\n\n' +
