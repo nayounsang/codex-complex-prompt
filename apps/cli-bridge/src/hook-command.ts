@@ -1,9 +1,20 @@
+export {
+  hookPlannotatorStopCommand,
+  hookPromptCommand,
+  hookStopCommand,
+  hookWindowsCommand,
+} from './shared/hook-commands.js';
 import { PlannotatorHookPayloadSchema } from './features/setup/hooks/schema.js';
 import { runCodexUserPromptHook } from './features/input/hooks/codex-user-prompt-hook.js';
 import { runCodexStopHook } from './features/feedback/hooks/codex-stop-hook.js';
+import { selectHookProvider } from './features/providers/provider-registry.js';
 import { runCodexPlannotatorStopHook } from './features/feedback/hooks/codex-plannotator-stop-hook.js';
 
-export async function runHookCommand(args: readonly string[]): Promise<boolean> {
+export async function runHookCommand(rawArgs: readonly string[]): Promise<boolean> {
+  if (rawArgs[0] !== 'hook' || (rawArgs[1] !== 'prompt' && rawArgs[1] !== 'stop')) {
+    return runPlannotatorHookCommand(rawArgs);
+  }
+  const { provider, rest: args } = selectHookProvider(rawArgs);
   if (args[0] === 'hook' && args[1] === 'prompt' && args.length === 2) {
     const input = await readStdin();
     const result = await runCodexUserPromptHook(input);
@@ -12,10 +23,14 @@ export async function runHookCommand(args: readonly string[]): Promise<boolean> 
   }
   if (args[0] === 'hook' && args[1] === 'stop' && args.length === 2) {
     const input = await readStdin();
-    const result = await runCodexStopHook(input);
+    const result = await runCodexStopHook(input, { provider });
     process.stdout.write(`${JSON.stringify(result)}\n`);
     return true;
   }
+  return false;
+}
+
+async function runPlannotatorHookCommand(args: readonly string[]): Promise<boolean> {
   if (args[0] === 'hook' && args[1] === 'plannotator-stop' && args.length === 3) {
     const originalCommand = PlannotatorHookPayloadSchema.parse(
       JSON.parse(Buffer.from(args[2] ?? '', 'base64url').toString('utf8')),
@@ -32,42 +47,6 @@ export async function runHookCommand(args: readonly string[]): Promise<boolean> 
     return true;
   }
   return false;
-}
-
-export function hookPromptCommand(): string {
-  const entrypoint = process.argv[1];
-  return entrypoint === undefined
-    ? 'complex-prompt hook prompt'
-    : `${quoteShell(entrypoint)} hook prompt`;
-}
-
-export function hookStopCommand(): string {
-  const entrypoint = process.argv[1];
-  return entrypoint === undefined
-    ? 'complex-prompt hook stop'
-    : `${quoteShell(entrypoint)} hook stop`;
-}
-
-export function hookPlannotatorStopCommand(): string {
-  const entrypoint = process.argv[1];
-  return entrypoint === undefined
-    ? 'complex-prompt hook plannotator-stop'
-    : `${quoteShell(entrypoint)} hook plannotator-stop`;
-}
-
-export function hookWindowsCommand(subcommand: string): string {
-  const entrypoint = process.argv[1];
-  return entrypoint === undefined
-    ? `complex-prompt hook ${subcommand}`
-    : `${quoteWindows(process.execPath)} ${quoteWindows(entrypoint)} hook ${subcommand}`;
-}
-
-function quoteShell(value: string): string {
-  return `'${value.replaceAll("'", "'\\''")}'`;
-}
-
-function quoteWindows(value: string): string {
-  return `"${value.replaceAll('"', '""')}"`;
 }
 
 async function readStdin(): Promise<string> {

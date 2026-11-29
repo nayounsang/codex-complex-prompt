@@ -75,7 +75,9 @@ describe('hook command dispatch', () => {
 
     await expect(runHookCommand(['hook', 'stop'])).resolves.toBe(true);
 
-    expect(runCodexStopHook).toHaveBeenCalledWith('{"hook_event_name":"Stop"}');
+    expect(runCodexStopHook).toHaveBeenCalledWith('{"hook_event_name":"Stop"}', {
+      provider: expect.objectContaining({ id: 'codex' }),
+    });
     expect(write).toHaveBeenCalledWith('{"continue":true}\n');
   });
 
