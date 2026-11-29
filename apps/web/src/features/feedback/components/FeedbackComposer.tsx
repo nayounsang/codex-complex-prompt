@@ -36,7 +36,7 @@ export function FeedbackComposer({
         aria-label={selection === null ? 'Global feedback' : 'Feedback on selection'}
         value={feedback}
         onChange={(event) => setFeedback(event.target.value)}
-        placeholder="What should Codex change?"
+        placeholder="What should the agent change?"
         rows={4}
       />
       <div className="composer-actions">

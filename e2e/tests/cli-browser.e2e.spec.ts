@@ -121,7 +121,7 @@ test('입력한 Markdown을 Codex에 전달하고 3초 뒤 브라우저 종료�
     await editor.pressSequentially(submittedMarkdown);
     await expect(editor).toContainText(submittedMarkdown);
     const submittedAt = await page.evaluate(() => performance.now());
-    await page.getByRole('button', { name: 'Send to Codex' }).click();
+    await page.getByRole('button', { name: 'Send to agent' }).click();
 
     const hookResult = await fakeCodex.result;
     expect(hookResult.exitCode).toBe(0);
@@ -266,7 +266,7 @@ test('Markdown 이미지·비디오·빈 경로·로드 오류를 공용 미디�
       editor.locator('.media-embed-status').filter({ hasText: 'Media unavailable' }),
     ).toHaveCount(2);
     expect(pageErrors).toEqual([]);
-    await page.getByRole('button', { name: 'Send to Codex' }).click();
+    await page.getByRole('button', { name: 'Send to agent' }).click();
     const hookResult = await fakeCodex.result;
     expect(hookResult.exitCode).toBe(0);
     const response = JSON.parse(hookResult.output) as {
@@ -320,13 +320,13 @@ test('null appState가 저장된 Excalidraw 장면을 편집할 수 있다', asy
     await expect(page.getByRole('heading', { name: 'Draw' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Insert' })).toBeEnabled();
     await page.getByRole('button', { name: 'Close' }).click();
-    await page.getByRole('button', { name: 'Send to Codex' }).click();
+    await page.getByRole('button', { name: 'Send to agent' }).click();
     submitted = true;
     expect((await fakeCodex.result).exitCode).toBe(0);
   } finally {
     if (!submitted) {
       await page
-        .getByRole('button', { name: 'Send to Codex' })
+        .getByRole('button', { name: 'Send to agent' })
         .click({ timeout: 1_000 })
         .catch(() => undefined);
       await Promise.race([fakeCodex.result, new Promise((resolve) => setTimeout(resolve, 5_000))]);
@@ -386,7 +386,7 @@ test('이미지 저장을 기다린 뒤 첨부 링크가 포함된 Markdown을 C
     await editor.press('ControlOrMeta+A');
     await editor.pressSequentially(updatedPrompt);
     await expect(editor).toContainText(updatedPrompt);
-    await page.getByRole('button', { name: 'Send to Codex' }).click();
+    await page.getByRole('button', { name: 'Send to agent' }).click();
     await expect(page.getByRole('button', { name: 'Sending…' })).toBeDisabled();
     releaseUpload();
 
@@ -404,7 +404,7 @@ test('이미지 저장을 기다린 뒤 첨부 링크가 포함된 Markdown을 C
     releaseUpload();
     if (!submitted) {
       await page
-        .getByRole('button', { name: 'Send to Codex' })
+        .getByRole('button', { name: 'Send to agent' })
         .click({ timeout: 1_000 })
         .catch(() => undefined);
       await Promise.race([fakeCodex.result, new Promise((resolve) => setTimeout(resolve, 5_000))]);
@@ -463,7 +463,7 @@ test('이미지 저장 실패 시 fallback 이미지를 보여주고 Markdown에
     );
     expect(assetResponse.ok()).toBe(true);
 
-    await page.getByRole('button', { name: 'Send to Codex' }).click();
+    await page.getByRole('button', { name: 'Send to agent' }).click();
     const hookResult = await fakeCodex.result;
     submitted = true;
     expect(hookResult.exitCode).toBe(0);
@@ -476,7 +476,7 @@ test('이미지 저장 실패 시 fallback 이미지를 보여주고 Markdown에
   } finally {
     if (!submitted) {
       await page
-        .getByRole('button', { name: 'Send to Codex' })
+        .getByRole('button', { name: 'Send to agent' })
         .click({ timeout: 1_000 })
         .catch(() => undefined);
       await Promise.race([fakeCodex.result, new Promise((resolve) => setTimeout(resolve, 5_000))]);
@@ -525,13 +525,13 @@ test('Mermaid 코드블록을 클릭하면 다이어그램 편집 다이얼로�
     await expect(page.locator('.markdown-editor .mermaid-preview-card')).toHaveCount(2);
     await expect(editButton).toHaveCount(2);
 
-    await page.getByRole('button', { name: 'Send to Codex' }).click();
+    await page.getByRole('button', { name: 'Send to agent' }).click();
     submitted = true;
     await fakeCodex.result;
   } finally {
     if (!submitted) {
       await page
-        .getByRole('button', { name: 'Send to Codex' })
+        .getByRole('button', { name: 'Send to agent' })
         .click({ timeout: 1_000 })
         .catch(() => undefined);
       await Promise.race([fakeCodex.result, new Promise((resolve) => setTimeout(resolve, 5_000))]);
@@ -579,13 +579,13 @@ test('슬래시 메뉴에서 추가한 빈 다이어그램 블록을 클릭하�
     await expect(page.locator('.markdown-editor .mermaid-preview-card')).toHaveCount(1);
     await expect(page.getByRole('button', { name: 'Edit Your Diagram' })).toBeVisible();
 
-    await page.getByRole('button', { name: 'Send to Codex' }).click();
+    await page.getByRole('button', { name: 'Send to agent' }).click();
     submitted = true;
     await fakeCodex.result;
   } finally {
     if (!submitted) {
       await page
-        .getByRole('button', { name: 'Send to Codex' })
+        .getByRole('button', { name: 'Send to agent' })
         .click({ timeout: 1_000 })
         .catch(() => undefined);
       await Promise.race([fakeCodex.result, new Promise((resolve) => setTimeout(resolve, 5_000))]);
@@ -649,7 +649,7 @@ test('Feedback 제출 후 같은 Codex 세션의 개선 문서를 다시 열고 
     const editor = reopenedPage.getByRole('textbox', { name: 'Command' });
     await expect(editor).toContainText('Improved review');
     const stopSubmittedAt = await reopenedPage.evaluate(() => performance.now());
-    await reopenedPage.getByRole('button', { name: 'Send to Codex' }).click();
+    await reopenedPage.getByRole('button', { name: 'Send to agent' }).click();
 
     const stopResult = await stopRun.result;
     expect(stopResult.exitCode).toBe(0);

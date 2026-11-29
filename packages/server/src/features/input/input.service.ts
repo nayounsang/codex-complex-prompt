@@ -70,7 +70,7 @@ export class InputService {
         type: 'prompt.result',
         submissionId: submission.submissionId,
         status: 'failed',
-        error: 'The Codex session could not accept this prompt.',
+        error: 'The agent session could not accept this prompt.',
       });
     }
   }

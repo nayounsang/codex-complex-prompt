@@ -74,8 +74,8 @@ export function PromptWorkspaceDialogs({
               <Dialog.Popup className="submit-dialog" role="alertdialog">
                 <Dialog.Title>Submit an empty document?</Dialog.Title>
                 <Dialog.Description>
-                  The review has no Markdown to continue from. Codex will end the review without a
-                  document to act on.
+                  The review has no Markdown to continue from. The agent will end the review without
+                  a document to act on.
                 </Dialog.Description>
                 <div className="dialog-actions">
                   <Button type="button" className="button-quiet" onClick={onCloseEmptyFinishDialog}>

@@ -4,8 +4,8 @@ import { dirname, join } from 'node:path';
 
 import { CODEX_HOOK_TIMEOUT_SECONDS } from '../../../shared/hook-timeouts.js';
 import {
-  CODEX_COMPLEX_PROMPT_HOOK_MARKER,
-  CODEX_COMPLEX_PROMPT_STOP_HOOK_MARKER,
+  CLAUDE_COMPLEX_PROMPT_HOOK_MARKER,
+  CLAUDE_COMPLEX_PROMPT_STOP_HOOK_MARKER,
 } from '../../setup/hooks/hook-config-constants.js';
 import {
   containsOwnCommand,
@@ -84,9 +84,9 @@ export async function installClaudeIntegration(
   hooks['UserPromptSubmit'] = upsertHook(
     hooks['UserPromptSubmit'],
     command,
-    CODEX_COMPLEX_PROMPT_HOOK_MARKER,
+    CLAUDE_COMPLEX_PROMPT_HOOK_MARKER,
   );
-  hooks['Stop'] = upsertHook(hooks['Stop'], stopCommand, CODEX_COMPLEX_PROMPT_STOP_HOOK_MARKER);
+  hooks['Stop'] = upsertHook(hooks['Stop'], stopCommand, CLAUDE_COMPLEX_PROMPT_STOP_HOOK_MARKER);
   const nextSettings = { ...settings, hooks };
   const hooksChanged = JSON.stringify(settings) !== JSON.stringify(nextSettings);
   const skillChanged = currentSkill !== CLAUDE_COMPLEX_SKILL_CONTENT;
@@ -122,9 +122,9 @@ export async function removeClaudeIntegration(
   hooks['UserPromptSubmit'] = removeHook(
     hooks['UserPromptSubmit'],
     command,
-    CODEX_COMPLEX_PROMPT_HOOK_MARKER,
+    CLAUDE_COMPLEX_PROMPT_HOOK_MARKER,
   );
-  hooks['Stop'] = removeHook(hooks['Stop'], stopCommand, CODEX_COMPLEX_PROMPT_STOP_HOOK_MARKER);
+  hooks['Stop'] = removeHook(hooks['Stop'], stopCommand, CLAUDE_COMPLEX_PROMPT_STOP_HOOK_MARKER);
   for (const event of ['UserPromptSubmit', 'Stop']) {
     if ((hooks[event] as unknown[]).length === 0) delete hooks[event];
   }
