@@ -81,6 +81,18 @@ describe('hook command dispatch', () => {
     expect(write).toHaveBeenCalledWith('{"continue":true}\n');
   });
 
+  it('passes the Claude provider to the stop hook when --claude is given', async () => {
+    setStdin('{"hook_event_name":"Stop"}');
+    vi.mocked(runCodexStopHook).mockResolvedValue({ continue: true });
+    vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
+
+    await expect(runHookCommand(['hook', 'stop', '--claude'])).resolves.toBe(true);
+
+    expect(runCodexStopHook).toHaveBeenCalledWith('{"hook_event_name":"Stop"}', {
+      provider: expect.objectContaining({ id: 'claude' }),
+    });
+  });
+
   it('selects the Windows Plannotator command and emits the continue response when skipped', async () => {
     setStdin('{"hook_event_name":"Stop"}');
     Object.defineProperty(process, 'platform', { configurable: true, value: 'win32' });

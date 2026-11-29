@@ -14,8 +14,9 @@ async function main(): Promise<void> {
   if (await runProviderSetupCommand(args)) return;
   if (args.includes('--help') || args.includes('-h')) {
     process.stdout.write(
-      'Usage: complex-prompt [hook prompt|hook stop|hook install|hook remove]\n\n' +
-        'Open a browser command editor for $complex-prompt and manage its Codex hook and skill.\n',
+      'Usage: complex-prompt [hook prompt|hook stop|hook install|hook remove] [--claude] [--dry-run]\n\n' +
+        'Open a browser command editor for $complex-prompt and manage its Codex hook and skill.\n' +
+        'Pass --claude to manage the Claude Code hooks and /complex-prompt skill instead.\n',
     );
     return;
   }
@@ -81,6 +82,13 @@ export {
   type CodexHookConfigOptions,
   type CodexHookConfigResult,
 } from './features/setup/hooks/codex-hook-config.js';
+export {
+  CLAUDE_COMPLEX_SKILL_CONTENT,
+  installClaudeIntegration,
+  removeClaudeIntegration,
+  type ClaudeConfigOptions,
+  type ClaudeConfigResult,
+} from './features/providers/claude/claude-config.js';
 export type {
   HookProviderAdapter,
   HookProviderId,

@@ -1,10 +1,11 @@
+import { claudeProvider } from './claude/claude-provider.js';
 import { codexProvider } from './codex/codex-provider.js';
 import type { HookProviderAdapter } from './hook-provider.js';
 
-export const HOOK_PROVIDERS: readonly HookProviderAdapter[] = [codexProvider];
+export const HOOK_PROVIDERS: readonly HookProviderAdapter[] = [codexProvider, claudeProvider];
 
 /**
- * Splits a provider flag out of CLI arguments.
+ * Splits a provider flag (for example `--claude`) out of CLI arguments.
  * Without a flag, Codex is selected for backward compatibility.
  */
 export function selectHookProvider(args: readonly string[]): {

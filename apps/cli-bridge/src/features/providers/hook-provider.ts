@@ -1,6 +1,6 @@
 import type { CodexStopHookInput } from '@codex-complex-prompt/protocol';
 
-export type HookProviderId = 'codex';
+export type HookProviderId = 'codex' | 'claude';
 
 /** A file or settings entry a provider setup action touched. */
 export interface ProviderSetupEntry {
@@ -20,7 +20,7 @@ export interface ProviderSetupOptions {
 }
 
 /**
- * Everything that differs between agent CLI platforms.
+ * Everything that differs between agent CLI platforms (Codex CLI, Claude Code).
  * Hook runtimes and the browser editor stay provider-agnostic and receive the adapter.
  */
 export interface HookProviderAdapter {

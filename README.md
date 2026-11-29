@@ -30,6 +30,14 @@ npx @codex-complex-prompt/cli-bridge hook install
 
 Restart Codex CLI after installation. If Codex asks you to review the newly registered hook, open `/hooks` in the Codex input and approve it. The installer keeps your existing Codex hooks and registers this one alongside them.
 
+#### Claude Code
+
+```bash
+npx @codex-complex-prompt/cli-bridge hook install --claude
+```
+
+This adds the `UserPromptSubmit` and `Stop` hooks to `~/.claude/settings.json` (or `$CLAUDE_CONFIG_DIR/settings.json`) and installs the `/complex-prompt` skill in `~/.claude/skills`. Restart Claude Code, then run `/complex-prompt <request>`. Remove it with `hook remove --claude`.
+
 ### Use the skill
 
 ```text

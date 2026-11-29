@@ -30,6 +30,14 @@ npx @codex-complex-prompt/cli-bridge hook install
 
 설치가 끝나면 Codex CLI를 재시작합니다. 처음 등록한 훅을 검토하라는 안내가 나오면 Codex 입력창에서 `/hooks`를 열어 확인하고 승인하세요. 설치기는 기존 Codex 훅을 지우지 않고 새 훅을 함께 등록합니다.
 
+#### Claude Code
+
+```bash
+npx @codex-complex-prompt/cli-bridge hook install --claude
+```
+
+`~/.claude/settings.json`(또는 `$CLAUDE_CONFIG_DIR/settings.json`)에 `UserPromptSubmit`·`Stop` 훅을 추가하고 `~/.claude/skills`에 `/complex-prompt` 스킬을 설치합니다. Claude Code를 재시작한 뒤 `/complex-prompt <요청>`으로 사용합니다. 제거는 `hook remove --claude`로 합니다.
+
 ### 스킬 사용법
 
 ```text
