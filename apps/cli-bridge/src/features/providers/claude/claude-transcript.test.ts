@@ -13,7 +13,28 @@ afterEach(async () => {
 });
 
 describe('Claude transcript 마지막 응답 읽기', () => {
-  it('마지막 assistant 텍스트 블록을 반환한다', async () => {
+  it('같은 message.id로 나뉜 마지막 응답의 텍스트 블록을 모두 합친다', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'transcript-'));
+    directories.push(directory);
+    const path = join(directory, 't.jsonl');
+    const line = (id: string, content: unknown, extra: Record<string, unknown> = {}) =>
+      JSON.stringify({ type: 'assistant', message: { id, content }, ...extra });
+    await writeFile(
+      path,
+      [
+        line('m1', 'old'),
+        line('m2', [{ type: 'text', text: '# Doc' }]),
+        line('m2', [{ type: 'tool_use' }]),
+        line('m2', [{ type: 'text', text: 'body' }]),
+        line('m3', [{ type: 'text', text: 'hidden' }], { visibility: 'llm_only' }),
+        line('m4', [{ type: 'thinking' }]),
+      ].join('\n'),
+    );
+
+    await expect(readLastAssistantMessage(path)).resolves.toBe('# Doc\nbody');
+  });
+
+  it('message.id가 없으면 마지막 assistant 텍스트 줄을 반환한다', async () => {
     const directory = await mkdtemp(join(tmpdir(), 'transcript-'));
     directories.push(directory);
     const path = join(directory, 't.jsonl');
@@ -26,7 +47,7 @@ describe('Claude transcript 마지막 응답 읽기', () => {
           message: {
             content: [
               { type: 'text', text: '# Doc' },
-              { type: 'text', text: '\nbody' },
+              { type: 'text', text: 'body' },
             ],
           },
         }),

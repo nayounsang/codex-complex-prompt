@@ -43,11 +43,12 @@ describe('공급자별 마지막 응답 읽기', () => {
     ).resolves.toBeUndefined();
   });
 
-  it('system-reminder와 단독 functions 블록만 제거하고 일반 문장은 보존한다', () => {
+  it('응답 뒤에 붙은 시스템 문맥만 잘라내고 본문은 그대로 둔다', () => {
+    const body =
+      "```xml\n<functions>\n<function>{}</function>\n</functions>\n\n\n\n```\n\nToday's date is a nice phrase.";
+    expect(sanitizeClaudeAssistantMessage(body)).toBe(body);
     expect(
-      sanitizeClaudeAssistantMessage(
-        "Keep\n<system-reminder>secret</system-reminder>\n\n\n<functions><function>{}</function></functions>\nToday's date is a nice phrase.",
-      ),
-    ).toBe("Keep\n\nToday's date is a nice phrase.");
+      sanitizeClaudeAssistantMessage(`${body}\n<system-reminder>secret</system-reminder>`),
+    ).toBe(body);
   });
 });
