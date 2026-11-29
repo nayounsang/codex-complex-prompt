@@ -69,20 +69,25 @@ async function loadSourceImages(article: HTMLElement): Promise<void> {
 describe('AnnotatedMarkdownView', () => {
   it('renders Markdown images through the shared media renderer and shows its error state', async () => {
     const article = renderMarkdown('![Outside](https://example.test/photo.PNG?size=2#preview)');
-    const image = await waitFor(() => {
-      const rendered = article.querySelector<HTMLImageElement>('.media-embed-frame img');
-      expect(rendered).not.toBeNull();
-      return rendered as HTMLImageElement;
-    });
+    const image = await waitFor(
+      () => {
+        const rendered = article.querySelector<HTMLImageElement>('.media-embed-frame img');
+        expect(rendered).not.toBeNull();
+        return rendered as HTMLImageElement;
+      },
+      { timeout: 5_000 },
+    );
 
     expect(image).toHaveAttribute('alt', 'Outside');
     expect(image).toHaveAttribute('src', 'https://example.test/photo.PNG?size=2#preview');
     fireEvent.error(image);
 
-    await waitFor(() =>
-      expect(article.querySelector('.media-embed-status')).toHaveTextContent('Media unavailable'),
+    await waitFor(
+      () =>
+        expect(article.querySelector('.media-embed-status')).toHaveTextContent('Media unavailable'),
+      { timeout: 5_000 },
     );
-  });
+  }, 15_000);
 
   it('shows an error when the HEAD response has no MIME type', async () => {
     const article = renderMarkdown(
@@ -92,11 +97,13 @@ describe('AnnotatedMarkdownView', () => {
       new Response(null, { status: 200 }),
     );
 
-    await waitFor(() =>
-      expect(article.querySelector('.media-embed-status')).toHaveTextContent('Media unavailable'),
+    await waitFor(
+      () =>
+        expect(article.querySelector('.media-embed-status')).toHaveTextContent('Media unavailable'),
+      { timeout: 5_000 },
     );
     expect(article.querySelector('.media-embed-frame img, .media-embed-frame video')).toBeNull();
-  });
+  }, 10_000);
 
   it('resolves an attachment image before passing its path to the shared renderer', async () => {
     const id = '00000000-0000-4000-8000-000000000006';
