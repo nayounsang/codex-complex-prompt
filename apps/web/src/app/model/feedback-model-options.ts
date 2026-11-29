@@ -11,7 +11,7 @@ export function createFeedbackModelOptions(
   catalog: readonly FeedbackModelCatalogEntry[],
 ): readonly FeedbackModelOption[] {
   return [
-    { value: 'current', label: 'Current Codex model (default)' },
+    { value: 'current', label: 'Current agent model (default)' },
     ...catalog.flatMap(({ model, displayName, supportedReasoningEfforts }) =>
       supportedReasoningEfforts.map(({ effort }) => ({
         value: `${model}:${effort}`,

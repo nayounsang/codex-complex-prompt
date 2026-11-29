@@ -77,7 +77,7 @@ export function PromptActions({
       <Button
         type="button"
         className="button-secondary"
-        aria-label={mode === 'edit' && !isSubmitting ? 'Send to Codex' : undefined}
+        aria-label={mode === 'edit' && !isSubmitting ? 'Send to agent' : undefined}
         disabled={!isConnected || isSubmitting || (isEmpty && !allowEmptySubmit)}
         onClick={onSubmit}
       >

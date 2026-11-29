@@ -2,7 +2,7 @@
 
 **English** · [한국어](README.ko.md)
 
-> **For Codex CLI only.** This tool is not supported in the Codex app.
+> **For Codex CLI and Claude Code.** This tool is not supported in the Codex app.
 
 Draft and review complex tasks, research requests, and writing prompts in a browser-based Markdown editor. Revise your request with Codex feedback, then submit the version you reviewed. The editor supports diagrams and images alongside your Markdown.
 
@@ -29,6 +29,14 @@ npx @codex-complex-prompt/cli-bridge hook install
 ```
 
 Restart Codex CLI after installation. If Codex asks you to review the newly registered hook, open `/hooks` in the Codex input and approve it. The installer keeps your existing Codex hooks and registers this one alongside them.
+
+#### Claude Code
+
+```bash
+npx @codex-complex-prompt/cli-bridge hook install --claude
+```
+
+This adds the `UserPromptSubmit` and `Stop` hooks to `~/.claude/settings.json` (or `$CLAUDE_CONFIG_DIR/settings.json`) and installs the `/complex-prompt` skill in the corresponding `skills` directory. Restart Claude Code, then run `/complex-prompt <request>`. Remove it with `npx @codex-complex-prompt/cli-bridge hook remove --claude`.
 
 ### Use the skill
 

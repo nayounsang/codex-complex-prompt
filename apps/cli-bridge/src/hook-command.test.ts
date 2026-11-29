@@ -64,7 +64,9 @@ describe('hook command dispatch', () => {
 
     await expect(runHookCommand(['hook', 'prompt'])).resolves.toBe(true);
 
-    expect(runCodexUserPromptHook).toHaveBeenCalledWith('{"hook_event_name":"UserPromptSubmit"}');
+    expect(runCodexUserPromptHook).toHaveBeenCalledWith('{"hook_event_name":"UserPromptSubmit"}', {
+      provider: expect.objectContaining({ id: 'codex' }),
+    });
     expect(write).toHaveBeenCalledWith('{"continue":true}\n');
   });
 
@@ -75,8 +77,22 @@ describe('hook command dispatch', () => {
 
     await expect(runHookCommand(['hook', 'stop'])).resolves.toBe(true);
 
-    expect(runCodexStopHook).toHaveBeenCalledWith('{"hook_event_name":"Stop"}');
+    expect(runCodexStopHook).toHaveBeenCalledWith('{"hook_event_name":"Stop"}', {
+      provider: expect.objectContaining({ id: 'codex' }),
+    });
     expect(write).toHaveBeenCalledWith('{"continue":true}\n');
+  });
+
+  it('passes the Claude provider to the stop hook when --claude is given', async () => {
+    setStdin('{"hook_event_name":"Stop"}');
+    vi.mocked(runCodexStopHook).mockResolvedValue({ continue: true });
+    vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
+
+    await expect(runHookCommand(['hook', 'stop', '--claude'])).resolves.toBe(true);
+
+    expect(runCodexStopHook).toHaveBeenCalledWith('{"hook_event_name":"Stop"}', {
+      provider: expect.objectContaining({ id: 'claude' }),
+    });
   });
 
   it('selects the Windows Plannotator command and emits the continue response when skipped', async () => {

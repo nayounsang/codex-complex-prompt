@@ -59,7 +59,7 @@ describe('서버 프롬프트 입력', () => {
       expect(await nextMessage(socket)).toMatchObject({
         type: 'prompt.result',
         status: 'failed',
-        error: 'The Codex session could not accept this prompt.',
+        error: 'The agent session could not accept this prompt.',
       });
     } finally {
       await server.close();

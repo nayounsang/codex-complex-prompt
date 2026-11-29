@@ -8,6 +8,8 @@ import {
   createFeedbackLoopStateStore,
   type FeedbackLoopStateStore,
 } from '../state/feedback-loop-state.js';
+import { codexProvider } from '../../providers/codex/codex-provider.js';
+import type { HookProviderAdapter } from '../../providers/hook-provider.js';
 import { DEFAULT_BROWSER_WAIT_TIMEOUT_MS } from '../../../shared/hook-timeouts.js';
 import { startCliBridge, type CliBridgeOptions } from '../../../index.js';
 import { buildCodexFeedbackSubmissionInstruction } from '../../input/model/codex-feedback-prompt-instruction.js';
@@ -23,6 +25,8 @@ export interface RunCodexStopHookOptions {
   >;
   readonly timeoutMs?: number;
   readonly feedbackLoopStateStore?: FeedbackLoopStateStore;
+  /** Platform that sent the Stop hook; defaults to Codex. */
+  readonly provider?: Pick<HookProviderAdapter, 'readLastAssistantMessage' | 'feedbackSubagent'>;
 }
 
 interface BrowserSubmission extends FeedbackSubagentContext {
@@ -51,7 +55,8 @@ export async function runCodexStopHook(
   const stateStore = options.feedbackLoopStateStore ?? createFeedbackLoopStateStore();
   if (!(await stateStore.isActive(input.session_id))) return { continue: true };
 
-  const markdown = input.last_assistant_message?.trim() ?? '';
+  const provider = options.provider ?? codexProvider;
+  const markdown = (await provider.readLastAssistantMessage(input))?.trim() ?? '';
   if (markdown === '') {
     await stateStore.clear(input.session_id);
     return continueWithMessage(
@@ -72,6 +77,7 @@ export async function runCodexStopHook(
     ...options.bridgeOptions,
     initialMarkdown: markdown,
     feedbackLoop: true,
+    loadFeedbackModelCatalog: provider.feedbackSubagent.loadModelCatalog,
     ...(projectDirectory === undefined || projectDirectory.trim() === ''
       ? {}
       : { projectDirectory }),
@@ -113,7 +119,7 @@ export async function runCodexStopHook(
     }
     return {
       decision: 'block',
-      reason: buildContinuationPrompt(submission),
+      reason: buildContinuationPrompt(submission, provider.feedbackSubagent),
     };
   } catch (error) {
     await stateStore.clear(input.session_id);
@@ -125,13 +131,17 @@ export async function runCodexStopHook(
   }
 }
 
-function buildContinuationPrompt(submission: BrowserSubmission): string {
+function buildContinuationPrompt(
+  submission: BrowserSubmission,
+  subagent: HookProviderAdapter['feedbackSubagent'],
+): string {
   if (submission.mode === 'feedback') {
     return (
       "The user selected AI Feedback, not Submit. Apply the user's browser feedback using the instructions below.\n\n" +
       buildCodexFeedbackSubmissionInstruction(
         submission.sendFeedbackToSubagent,
         submission.feedbackModel,
+        subagent,
       ) +
       submission.prompt
     );

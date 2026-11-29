@@ -1,6 +1,6 @@
 # @codex-complex-prompt/cli-bridge
 
-A **Codex CLI-only** browser-based document editor. Draft and review complex tasks, research requests, and writing prompts in a Notion-like editor, incorporate Codex feedback, then submit the version you reviewed. This package is not supported in the Codex app.
+A browser-based document editor for **Codex CLI and Claude Code**. Draft and review complex tasks, research requests, and writing prompts, incorporate agent feedback, then submit the version you reviewed. This package is not supported in the Codex app.
 
 ## Install
 
@@ -9,6 +9,8 @@ npx @codex-complex-prompt/cli-bridge hook install
 ```
 
 Restart Codex CLI. If it asks you to review the newly registered hook, open `/hooks` and approve it. The installer keeps your existing hooks and registers this one alongside them.
+
+For Claude Code, run `npx @codex-complex-prompt/cli-bridge hook install --claude`, restart Claude Code, and use `/complex-prompt <request>`. Remove the integration with `npx @codex-complex-prompt/cli-bridge hook remove --claude`.
 
 ## Use
 

@@ -298,7 +298,7 @@ describe('App integration', () => {
     render(<App />);
 
     expect(screen.getByRole('status')).toHaveTextContent('needs a bridge session token');
-    expect(screen.getByRole('button', { name: 'Send to Codex' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Send to agent' })).toBeDisabled();
   });
 
   it('잘못된 브리지 URL이면 화면을 유지하고 오류 상태를 표시한다', async () => {
@@ -309,7 +309,7 @@ describe('App integration', () => {
     await waitFor(() =>
       expect(screen.getByRole('status')).toHaveTextContent('bridge URL is invalid'),
     );
-    expect(screen.getByRole('button', { name: 'Send to Codex' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Send to agent' })).toBeDisabled();
   });
 
   it('에디터 영역에 포인터가 들어오면 지연된 Markdown 편집기를 표시한다', async () => {
@@ -375,7 +375,7 @@ describe('App integration', () => {
     await waitFor(() => {
       expect(screen.getByRole('status')).toHaveTextContent('Connected');
       expect(screen.getByRole('textbox', { name: 'Command' })).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: 'Send to Codex' })).toBeDisabled();
+      expect(screen.getByRole('button', { name: 'Send to agent' })).toBeDisabled();
     });
     expect(screen.getByRole('banner')).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Prompt actions' })).toBeInTheDocument();
@@ -396,9 +396,9 @@ describe('App integration', () => {
     const socket = renderWithSession('http://127.0.0.1:4321', '한글\n\n특수문자: &?#');
 
     await waitFor(() =>
-      expect(screen.getByRole('button', { name: 'Send to Codex' })).toBeEnabled(),
+      expect(screen.getByRole('button', { name: 'Send to agent' })).toBeEnabled(),
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Send to Codex' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Send to agent' }));
 
     expect(socket.send).toHaveBeenLastCalledWith(
       JSON.stringify({
@@ -416,9 +416,9 @@ describe('App integration', () => {
 
     await editMarkdown(markdown);
     await waitFor(() =>
-      expect(screen.getByRole('button', { name: 'Send to Codex' })).toBeEnabled(),
+      expect(screen.getByRole('button', { name: 'Send to agent' })).toBeEnabled(),
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Send to Codex' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Send to agent' }));
 
     expect(socket.send).toHaveBeenLastCalledWith(
       JSON.stringify({
@@ -434,9 +434,9 @@ describe('App integration', () => {
 
     await editMarkdown('Run the tests');
     await waitFor(() =>
-      expect(screen.getByRole('button', { name: 'Send to Codex' })).toBeEnabled(),
+      expect(screen.getByRole('button', { name: 'Send to agent' })).toBeEnabled(),
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Send to Codex' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Send to agent' }));
 
     expect(socket.send).toHaveBeenLastCalledWith(
       JSON.stringify({
@@ -459,7 +459,7 @@ describe('App integration', () => {
     await waitFor(() =>
       expect(screen.getByRole('textbox', { name: 'Command' })).toBeInTheDocument(),
     );
-    expect(screen.getByRole('button', { name: 'Send to Codex' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Send to agent' })).toBeDisabled();
   });
 
   it('12,000자를 초과한 Markdown은 제출 시 오류를 표시한다', async () => {
@@ -467,7 +467,7 @@ describe('App integration', () => {
 
     await editMarkdown('a'.repeat(12_001));
 
-    const sendButton = await screen.findByRole('button', { name: 'Send to Codex' });
+    const sendButton = await screen.findByRole('button', { name: 'Send to agent' });
     expect(sendButton).toBeEnabled();
 
     fireEvent.click(sendButton);
@@ -484,8 +484,8 @@ describe('App integration', () => {
     const editor = screen.getByRole('textbox', { name: 'Command' });
     editor.textContent = 'Run the tests';
     fireEvent.input(editor);
-    expect(screen.getByRole('button', { name: 'Send to Codex' })).toBeEnabled();
-    fireEvent.click(screen.getByRole('button', { name: 'Send to Codex' }));
+    expect(screen.getByRole('button', { name: 'Send to agent' })).toBeEnabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Send to agent' }));
 
     expect(closeSpy).not.toHaveBeenCalled();
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
@@ -562,7 +562,7 @@ describe('App integration', () => {
   it('제출 중 브리지 연결이 종료되면 전송 상태를 해제한다', async () => {
     const socket = renderWithSession();
     await editMarkdown('Submit while connected');
-    fireEvent.click(screen.getByRole('button', { name: 'Send to Codex' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Send to agent' }));
 
     expect(screen.getByRole('button', { name: 'Sending…' })).toBeDisabled();
     socket.emit('close', undefined);
@@ -1036,7 +1036,7 @@ describe('App integration', () => {
   it('빈 문서를 feedback loop에서 제출하면 확인을 요청한 뒤 빈 최종본을 보낸다', async () => {
     const socket = renderWithSession('http://127.0.0.1:4321', '', true);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Send to Codex' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Send to agent' }));
 
     expect(screen.getByRole('alertdialog')).toHaveTextContent('Submit an empty document?');
     expect(socket.send).not.toHaveBeenCalledWith(expect.stringContaining('"mode":"finish"'));
@@ -1056,7 +1056,7 @@ describe('App integration', () => {
     const socket = renderWithSession('http://127.0.0.1:4321', '# Revised draft', true);
     await editMarkdown('x'.repeat(12_001));
 
-    fireEvent.click(screen.getByRole('button', { name: 'Send to Codex' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Send to agent' }));
 
     expect(screen.getByRole('alert')).toHaveTextContent('12,000 characters or fewer');
     expect(socket.send).not.toHaveBeenCalledWith(expect.stringContaining('"mode":"finish"'));
@@ -1136,7 +1136,7 @@ describe('그림 첨부', () => {
     fireEvent.paste(editor, { clipboardData: { files: [image], items: [] } });
 
     await waitFor(() => expect(fetchMock).toHaveBeenCalledOnce());
-    fireEvent.click(screen.getByRole('button', { name: 'Send to Codex' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Send to agent' }));
 
     expect(screen.getByRole('button', { name: 'Sending…' })).toBeDisabled();
     expect(socket.send).not.toHaveBeenCalledWith(expect.stringContaining('prompt.submit'));
@@ -1200,7 +1200,7 @@ describe('그림 첨부', () => {
     fireEvent.paste(editor, { clipboardData: { files: [imageA], items: [] } });
     await waitFor(() => expect(fetchMock).toHaveBeenCalledOnce());
 
-    fireEvent.click(screen.getByRole('button', { name: 'Send to Codex' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Send to agent' }));
     fireEvent.paste(editor, { clipboardData: { files: [imageB], items: [] } });
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
     expect(socket.send).not.toHaveBeenCalledWith(expect.stringContaining('prompt.submit'));
@@ -1285,7 +1285,7 @@ describe('그림 첨부', () => {
     });
     fireEvent.paste(editor, { clipboardData: { files: [imageA], items: [] } });
     await waitFor(() => expect(fetchMock).toHaveBeenCalledOnce());
-    fireEvent.click(screen.getByRole('button', { name: 'Send to Codex' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Send to agent' }));
     fireEvent.paste(editor, { clipboardData: { files: [imageB], items: [] } });
     await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
 
@@ -1331,7 +1331,7 @@ describe('그림 첨부', () => {
     const editor = await screen.findByRole('textbox', { name: 'Command' });
     const image = new File(['image'], 'retry.gif', { type: 'image/gif', lastModified: 1 });
     fireEvent.paste(editor, { clipboardData: { files: [image], items: [] } });
-    fireEvent.click(screen.getByRole('button', { name: 'Send to Codex' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Send to agent' }));
 
     await waitFor(() =>
       expect(socket.send).toHaveBeenLastCalledWith(
@@ -1382,7 +1382,7 @@ describe('그림 첨부', () => {
     });
     fireEvent.click(screen.getByRole('button', { name: 'Add feedback' }));
     fireEvent.click(screen.getByRole('tab', { name: 'Edit Mode' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Send to Codex' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Send to agent' }));
     expect(screen.getByRole('alertdialog')).toHaveTextContent('Unsent feedback');
     fireEvent.click(
       within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Send Feedback' }),
