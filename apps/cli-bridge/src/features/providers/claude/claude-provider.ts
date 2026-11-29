@@ -10,6 +10,7 @@ import {
   removeClaudeIntegration,
   type ClaudeConfigResult,
 } from './claude-config.js';
+import { sanitizeClaudeAssistantMessage } from './claude-message-sanitizer.js';
 import { readLastAssistantMessage } from './claude-transcript.js';
 
 export const CLAUDE_PROVIDER_FLAG = '--claude';
@@ -51,10 +52,15 @@ export const claudeProvider: HookProviderAdapter = {
   remove: async ({ dryRun }) =>
     toSetupResult(await removeClaudeIntegration({ dryRun, ...hookCommands() })),
   /* c8 ignore stop */
-  /** Claude Code may omit `last_assistant_message`, so the transcript is the fallback. */
+  /**
+   * Claude Code may omit `last_assistant_message`, and some models echo injected system context
+   * into the response, so the transcript is the fallback and the result is sanitized.
+   */
   async readLastAssistantMessage(input) {
-    return (
-      input.last_assistant_message ?? (await readLastAssistantMessage(input['transcript_path']))
-    );
+    const message =
+      input.last_assistant_message ?? (await readLastAssistantMessage(input['transcript_path']));
+    return message === undefined || message === null
+      ? undefined
+      : sanitizeClaudeAssistantMessage(message);
   },
 };
