@@ -1,12 +1,12 @@
 import {
-  CodexUserPromptSubmitInputSchema,
-  type CodexUserPromptSubmitInput,
+  UserPromptSubmitInputSchema,
+  type UserPromptSubmitInput,
   type FeedbackSubagentContext,
   type PromptSubmitMode,
-} from '@codex-complex-prompt/protocol';
+} from '@complex-prompt/protocol';
 
-import { resolveInitialMarkdown } from '../model/codex-prompt-input.js';
-import { buildCodexFeedbackSubmissionInstruction } from '../model/codex-feedback-prompt-instruction.js';
+import { resolveInitialMarkdown } from '../model/prompt-input.js';
+import { buildFeedbackSubmissionInstruction } from '../model/feedback-prompt-instruction.js';
 import { DEFAULT_BROWSER_WAIT_TIMEOUT_MS } from '../../../shared/hook-timeouts.js';
 import {
   createFeedbackLoopStateStore,
@@ -16,7 +16,7 @@ import { startCliBridge, type CliBridgeOptions } from '../../../index.js';
 import { codexProvider } from '../../providers/codex/codex-provider.js';
 import type { HookProviderAdapter } from '../../providers/hook-provider.js';
 
-export interface CodexUserPromptHookOutput {
+export interface UserPromptHookOutput {
   readonly continue: true;
   readonly systemMessage?: string;
   readonly hookSpecificOutput?: {
@@ -25,7 +25,7 @@ export interface CodexUserPromptHookOutput {
   };
 }
 
-export interface RunCodexUserPromptHookOptions {
+export interface RunUserPromptHookOptions {
   readonly bridgeOptions?: Omit<CliBridgeOptions, 'initialMarkdown' | 'inputAdapter'>;
   readonly timeoutMs?: number;
   readonly signal?: AbortSignal;
@@ -41,28 +41,28 @@ interface BrowserPromptSubmission extends FeedbackSubagentContext {
 
 const COMPLEX_PROMPT_INVOCATION = /^\s*(?:\$|\/)complex-prompt(?:\s|$)/;
 
-export function parseCodexUserPromptHookInput(rawInput: string): CodexUserPromptSubmitInput {
-  if (rawInput.trim() === '') throw new Error('Codex UserPromptSubmit hook input is empty.');
+export function parseUserPromptHookInput(rawInput: string): UserPromptSubmitInput {
+  if (rawInput.trim() === '') throw new Error('UserPromptSubmit hook input is empty.');
   let parsed: unknown;
   try {
     parsed = JSON.parse(rawInput);
   } catch {
-    throw new Error('Codex UserPromptSubmit hook input must be valid JSON.');
+    throw new Error('UserPromptSubmit hook input must be valid JSON.');
   }
-  const result = CodexUserPromptSubmitInputSchema.safeParse(parsed);
+  const result = UserPromptSubmitInputSchema.safeParse(parsed);
   if (!result.success) {
-    throw new Error('Codex UserPromptSubmit hook input does not match the JSON contract.');
+    throw new Error('UserPromptSubmit hook input does not match the JSON contract.');
   }
   return result.data;
 }
 
-export async function runCodexUserPromptHook(
+export async function runUserPromptHook(
   rawInput: string,
-  options: RunCodexUserPromptHookOptions = {},
-): Promise<CodexUserPromptHookOutput> {
-  let input: CodexUserPromptSubmitInput;
+  options: RunUserPromptHookOptions = {},
+): Promise<UserPromptHookOutput> {
+  let input: UserPromptSubmitInput;
   try {
-    input = parseCodexUserPromptHookInput(rawInput);
+    input = parseUserPromptHookInput(rawInput);
   } catch (error) {
     return continueWithMessage(error instanceof Error ? error.message : 'Invalid hook input.');
   }
@@ -89,7 +89,7 @@ export async function runCodexUserPromptHook(
     ...options.bridgeOptions,
     initialMarkdown,
     ...(input.cwd === undefined || input.cwd.trim() === ''
-      ? { templatesError: 'The project directory was not provided by the Codex hook.' }
+      ? { templatesError: 'The project directory was not provided by the agent hook.' }
       : { projectDirectory: input.cwd }),
     inputAdapter: {
       submit: async (command: string, context) => {
@@ -129,7 +129,7 @@ export async function runCodexUserPromptHook(
     if (command === '') {
       return continueWithMessage('The browser command editor returned an empty command.');
     }
-    const result: CodexUserPromptHookOutput = {
+    const result: UserPromptHookOutput = {
       continue: true,
       hookSpecificOutput: {
         hookEventName: 'UserPromptSubmit',
@@ -138,7 +138,7 @@ export async function runCodexUserPromptHook(
             ? ''
             : `Project working directory for relative attachment paths: ${input.cwd}\nRead the PNG files referenced by Markdown image paths when they are relevant to the task.\n\n`) +
           (submission.mode === 'feedback'
-            ? buildCodexFeedbackSubmissionInstruction(
+            ? buildFeedbackSubmissionInstruction(
                 submission.sendFeedbackToSubagent,
                 submission.feedbackModel,
                 feedbackSubagent,
@@ -146,7 +146,7 @@ export async function runCodexUserPromptHook(
             : input.permission_mode === 'plan'
               ? 'Plan Mode is active and the user selected Submit. Treat the following command as a request to prepare an implementation plan only. Do not edit files or carry out the plan. Once the plan is ready, call ExitPlanMode to present it for user approval.\n\n' +
                 command
-              : 'Execute the following command supplied by the user through the Codex Complex Prompt editor:\n\n' +
+              : 'Execute the following command supplied by the user through the Complex Prompt editor:\n\n' +
                 command),
       },
     };
@@ -166,7 +166,7 @@ function flushBridgeSubmission(): Promise<void> {
   return new Promise((resolve) => setImmediate(resolve));
 }
 
-function continueWithMessage(systemMessage: string): CodexUserPromptHookOutput {
+function continueWithMessage(systemMessage: string): UserPromptHookOutput {
   return { continue: true, systemMessage };
 }
 

@@ -1,4 +1,4 @@
-import { CODEX_COMPLEX_PROMPT_NAME } from '../../setup/prompts/codex-prompt-config.js';
+import { COMPLEX_PROMPT_NAME } from '../../setup/prompts/prompt-name.js';
 import {
   hookPromptCommand,
   hookStopCommand,
@@ -36,7 +36,7 @@ function toSetupResult(result: ClaudeConfigResult): ProviderSetupResult {
         changed: result.hooksChanged,
       },
       {
-        description: `/${CODEX_COMPLEX_PROMPT_NAME} skill`,
+        description: `/${COMPLEX_PROMPT_NAME} skill`,
         path: result.skillPath,
         changed: result.skillChanged,
       },

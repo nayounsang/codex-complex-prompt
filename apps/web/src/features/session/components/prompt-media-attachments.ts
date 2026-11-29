@@ -1,8 +1,5 @@
 import type { Dispatch, SetStateAction } from 'react';
-import {
-  MAX_ATTACHMENT_IMAGE_BYTES,
-  MAX_ATTACHMENT_VIDEO_BYTES,
-} from '@codex-complex-prompt/protocol';
+import { MAX_ATTACHMENT_IMAGE_BYTES, MAX_ATTACHMENT_VIDEO_BYTES } from '@complex-prompt/protocol';
 import { parseAttachmentResponse } from '../infrastructure/attachment-response.js';
 import { MARKDOWN_UI_REPLACEMENT_MODEL } from '../../../shared/markdown/ui-replacements.js';
 import { countMarkdownImageOccurrences } from '../../../shared/markdown/markdown-source-map.js';

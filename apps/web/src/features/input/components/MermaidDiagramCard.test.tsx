@@ -6,7 +6,7 @@ import {
   MermaidDiagramDialog,
   type MermaidDiagramEditorProps,
   type MermaidDiagramTarget,
-} from '@codex-complex-prompt/milkdown-plugins/mermaid';
+} from '@complex-prompt/milkdown-plugins/mermaid';
 
 vi.mock('../../../../../../packages/milkdown-plugins/dist/mermaid/MermaidSdkComponents.js', () => ({
   MermaidPreview: ({ source }: { readonly source: string }) => (

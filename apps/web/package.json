@@ -1,5 +1,5 @@
 {
-  "name": "@codex-complex-prompt/web",
+  "name": "@complex-prompt/web",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -13,9 +13,9 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
-    "@codex-complex-prompt/core": "workspace:*",
-    "@codex-complex-prompt/milkdown-plugins": "workspace:*",
-    "@codex-complex-prompt/protocol": "workspace:*",
+    "@complex-prompt/core": "workspace:*",
+    "@complex-prompt/milkdown-plugins": "workspace:*",
+    "@complex-prompt/protocol": "workspace:*",
     "@excalidraw/excalidraw": "^0.18.1",
     "@file-type/xml": "^1.1.1",
     "@floating-ui/dom": "^1.8.0",

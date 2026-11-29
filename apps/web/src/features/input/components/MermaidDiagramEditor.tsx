@@ -10,7 +10,7 @@ import {
 } from '@mermaid-editor-sdk/ui';
 import '@mermaid-editor-sdk/ui/style.css';
 
-import type { MermaidDiagramEditorProps } from '@codex-complex-prompt/milkdown-plugins/mermaid/ui';
+import type { MermaidDiagramEditorProps } from '@complex-prompt/milkdown-plugins/mermaid/ui';
 
 export function MermaidDiagramEditor({
   source,

@@ -1,6 +1,6 @@
 import type { IncomingMessage } from 'node:http';
 import getRawBody from 'raw-body';
-import { AttachmentTooLargeError } from '@codex-complex-prompt/protocol';
+import { AttachmentTooLargeError } from '@complex-prompt/protocol';
 
 export async function readRequestBody(request: IncomingMessage, maxBytes: number): Promise<string> {
   try {

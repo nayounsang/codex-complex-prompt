@@ -8,7 +8,7 @@ import {
   AttachmentValidationError,
   MAX_ATTACHMENT_IMAGE_BYTES,
   MAX_ATTACHMENT_VIDEO_BYTES,
-} from '@codex-complex-prompt/protocol';
+} from '@complex-prompt/protocol';
 import mime from 'mime';
 import {
   decodeImage,

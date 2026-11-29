@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
-import { MediaRenderer } from '@codex-complex-prompt/milkdown-plugins/media/ui';
+import { MediaRenderer } from '@complex-prompt/milkdown-plugins/media/ui';
 
 describe('MediaRenderer', () => {
   it('renders images with the received path and alt text', () => {

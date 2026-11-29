@@ -1,6 +1,6 @@
 import { Inject, Injectable, Optional } from '@nestjs/common';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { AttachmentTooLargeError, AttachmentValidationError } from '@codex-complex-prompt/protocol';
+import { AttachmentTooLargeError, AttachmentValidationError } from '@complex-prompt/protocol';
 import { omitBy } from 'es-toolkit';
 import { ATTACHMENT_STORE } from '../../../runtime/tokens.js';
 import type { AttachmentStore } from '../../../shared/types.js';

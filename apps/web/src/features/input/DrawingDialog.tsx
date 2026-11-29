@@ -1,6 +1,6 @@
 import { Button } from '@base-ui/react/button';
 import { Dialog } from '@base-ui/react/dialog';
-import { DrawingSceneSchema, MAX_ATTACHMENT_IMAGE_BYTES } from '@codex-complex-prompt/protocol';
+import { DrawingSceneSchema, MAX_ATTACHMENT_IMAGE_BYTES } from '@complex-prompt/protocol';
 import { X } from 'lucide-react';
 import { Excalidraw, exportToBlob, FONT_FAMILY } from '@excalidraw/excalidraw';
 import type {

@@ -1,4 +1,4 @@
-import { ServerMessageSchema, type ServerMessage } from '@codex-complex-prompt/protocol';
+import { ServerMessageSchema, type ServerMessage } from '@complex-prompt/protocol';
 
 export interface BridgeTransportHandlers {
   readonly onMessage: (socket: WebSocket, message: ServerMessage) => void;

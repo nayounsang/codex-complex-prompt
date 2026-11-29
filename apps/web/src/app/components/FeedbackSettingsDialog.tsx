@@ -40,7 +40,7 @@ export function FeedbackSettingsDialog({
         <Dialog.Viewport className="dialog-viewport">
           <Dialog.Popup className="feedback-settings-dialog">
             <Dialog.Title>Settings</Dialog.Title>
-            <Dialog.Description>Settings for codex-complex-prompt</Dialog.Description>
+            <Dialog.Description>Settings for complex-prompt</Dialog.Description>
             <label className="settings-checkbox-row">
               <Checkbox.Root
                 className="settings-checkbox"

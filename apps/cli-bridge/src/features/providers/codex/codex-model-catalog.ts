@@ -3,7 +3,7 @@ import { execa } from 'execa';
 import { JSONRPCClient, type JSONRPCRequest } from 'json-rpc-2.0';
 import { z } from 'zod';
 
-import type { FeedbackModelCatalogEntry } from '@codex-complex-prompt/protocol';
+import type { FeedbackModelCatalogEntry } from '@complex-prompt/protocol';
 
 const MODEL_LIST_TIMEOUT_MS = 5_000;
 const MODEL_LIST_PAGE_SIZE = 100;
@@ -74,7 +74,7 @@ export async function loadCodexFeedbackModelCatalog(): Promise<
   try {
     let cursor: string | null = null;
     await requests.request('initialize', {
-      clientInfo: { name: 'codex-complex-prompt', version: '0.1.0' },
+      clientInfo: { name: 'complex-prompt', version: '0.1.0' },
     });
     client.notify('initialized', undefined, undefined);
 

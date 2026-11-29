@@ -3,8 +3,8 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 import {
   isSupportedVideoMimeType,
   resolveMediaMimeType,
-} from '@codex-complex-prompt/milkdown-plugins/media/core';
-import { MediaRenderer } from '@codex-complex-prompt/milkdown-plugins/media/ui';
+} from '@complex-prompt/milkdown-plugins/media/core';
+import { MediaRenderer } from '@complex-prompt/milkdown-plugins/media/ui';
 import {
   INERT_MEDIA_IMAGE_SRC,
   type MediaEmbedTarget,

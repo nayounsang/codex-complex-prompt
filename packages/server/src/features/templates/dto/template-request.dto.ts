@@ -1,4 +1,4 @@
-import { TemplateRequestSchema, type TemplateRequest } from '@codex-complex-prompt/protocol';
+import { TemplateRequestSchema, type TemplateRequest } from '@complex-prompt/protocol';
 
 export const TemplateRequestDtoSchema = TemplateRequestSchema;
 export type TemplateRequestDto = TemplateRequest;

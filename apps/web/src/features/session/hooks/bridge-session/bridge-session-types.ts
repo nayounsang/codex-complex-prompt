@@ -3,7 +3,7 @@ import type {
   PromptTemplate,
   FeedbackModelCatalogEntry,
   FeedbackSubagentSettings,
-} from '@codex-complex-prompt/protocol';
+} from '@complex-prompt/protocol';
 import type { DelayedClose } from './useDelayedClose.js';
 
 export type ConnectionState =

@@ -1,8 +1,8 @@
 import type {
-  CodexStopHookInput,
+  StopHookInput,
   FeedbackModel,
   FeedbackModelCatalogEntry,
-} from '@codex-complex-prompt/protocol';
+} from '@complex-prompt/protocol';
 
 export type HookProviderId = 'codex' | 'claude';
 
@@ -43,6 +43,6 @@ export interface HookProviderAdapter {
   install(options: ProviderSetupOptions): Promise<ProviderSetupResult>;
   remove(options: ProviderSetupOptions): Promise<ProviderSetupResult>;
   /** Returns the latest assistant response from Stop hook input as editor-ready Markdown. */
-  readLastAssistantMessage(input: CodexStopHookInput): Promise<string | undefined>;
+  readLastAssistantMessage(input: StopHookInput): Promise<string | undefined>;
   readonly feedbackSubagent: FeedbackSubagentAdapter;
 }

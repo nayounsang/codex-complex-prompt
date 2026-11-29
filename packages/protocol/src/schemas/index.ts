@@ -11,11 +11,11 @@ export {
   type FeedbackModelCatalogEntry,
 } from './feedback-model.js';
 export {
-  CodexUserPromptSubmitInputSchema,
-  CodexStopHookInputSchema,
-  type CodexUserPromptSubmitInput,
-  type CodexStopHookInput,
-} from './codex-hooks.js';
+  UserPromptSubmitInputSchema,
+  StopHookInputSchema,
+  type UserPromptSubmitInput,
+  type StopHookInput,
+} from './hook-inputs.js';
 export {
   PromptTemplateSchema,
   TemplateRequestSchema,

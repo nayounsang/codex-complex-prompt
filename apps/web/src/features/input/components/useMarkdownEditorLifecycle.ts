@@ -7,11 +7,11 @@ import { columnResizingPlugin } from '@milkdown/kit/preset/gfm';
 import {
   hasMermaidRelevantMutations,
   hasRemovedMermaidPreviewCard,
-} from '@codex-complex-prompt/milkdown-plugins/mermaid/core';
+} from '@complex-prompt/milkdown-plugins/mermaid/core';
 import { addMarkdownEditorAdvancedMenu } from './markdown-editor-menu.js';
 import { useMarkdownEditorPreviewSync } from './useMarkdownEditorPreviewSync.js';
 import { useMarkdownEditorMenuCommands } from './useMarkdownEditorMenuCommands.js';
-import type { MermaidDiagramTarget } from '@codex-complex-prompt/milkdown-plugins/mermaid/core';
+import type { MermaidDiagramTarget } from '@complex-prompt/milkdown-plugins/mermaid/core';
 import { isSupportedMediaFile } from '../model/media-files.js';
 import {
   getMediaEmbedAffectedContainers,

@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 
 import { WebSocket } from 'ws';
-import { ServerMessageSchema } from '@codex-complex-prompt/protocol';
+import { ServerMessageSchema } from '@complex-prompt/protocol';
 
 import { MockCodexSessionInputAdapter } from './features/input/adapters/codex-session-input.js';
 import { startCliBridge } from './index.js';

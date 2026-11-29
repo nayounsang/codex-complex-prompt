@@ -95,11 +95,10 @@ export type {
   ProviderSetupResult,
 } from './features/providers/hook-provider.js';
 export { HOOK_PROVIDERS, selectHookProvider } from './features/providers/provider-registry.js';
-export { runCodexStopHook } from './features/feedback/hooks/codex-stop-hook.js';
+export { runStopHook } from './features/feedback/hooks/stop-hook.js';
 export {
   CODEX_COMPLEX_PROMPT_CONTENT,
   CODEX_COMPLEX_PROMPT_FILE_MARKER,
-  CODEX_COMPLEX_PROMPT_NAME,
   CODEX_COMPLEX_SKILL_CONTENT,
   CODEX_COMPLEX_SKILL_FILE_MARKER,
   defaultCodexPromptPath,
@@ -113,9 +112,10 @@ export {
   type CodexSkillConfigOptions,
   type CodexSkillConfigResult,
 } from './features/setup/prompts/codex-prompt-config.js';
+export { COMPLEX_PROMPT_NAME } from './features/setup/prompts/prompt-name.js';
 export {
-  parseCodexUserPromptHookInput,
-  runCodexUserPromptHook,
-  type CodexUserPromptHookOutput,
-  type RunCodexUserPromptHookOptions,
-} from './features/input/hooks/codex-user-prompt-hook.js';
+  parseUserPromptHookInput,
+  runUserPromptHook,
+  type UserPromptHookOutput,
+  type RunUserPromptHookOptions,
+} from './features/input/hooks/user-prompt-hook.js';

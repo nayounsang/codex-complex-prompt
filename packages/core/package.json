@@ -1,5 +1,5 @@
 {
-  "name": "@codex-complex-prompt/core",
+  "name": "@complex-prompt/core",
   "version": "0.1.0",
   "private": true,
   "type": "module",

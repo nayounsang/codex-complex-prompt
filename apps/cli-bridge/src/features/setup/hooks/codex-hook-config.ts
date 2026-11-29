@@ -2,7 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 
 import { defaultCodexHome } from '../../../shared/codex-home.js';
-import { CODEX_HOOK_TIMEOUT_SECONDS } from '../../../shared/hook-timeouts.js';
+import { HOOK_TIMEOUT_SECONDS } from '../../../shared/hook-timeouts.js';
 import {
   containsOwnCommand,
   getHooks,
@@ -21,7 +21,7 @@ export {
   CODEX_COMPLEX_PROMPT_PLANNOTATOR_WRAPPER_MARKER,
   CODEX_COMPLEX_PROMPT_LEGACY_STOP_HOOK_MARKER,
 } from './hook-config-constants.js';
-import { CodexHooksFileSchema } from './schema.js';
+import { HooksFileSchema } from './schema.js';
 
 export interface CodexHookConfigOptions {
   readonly configPath?: string;
@@ -63,7 +63,7 @@ export async function installCodexUserPromptHook(
         type: 'command',
         command,
         ...(options.commandWindows === undefined ? {} : { commandWindows: options.commandWindows }),
-        timeout: CODEX_HOOK_TIMEOUT_SECONDS,
+        timeout: HOOK_TIMEOUT_SECONDS,
         statusMessage: CODEX_COMPLEX_PROMPT_HOOK_MARKER,
       },
     ],
@@ -85,7 +85,7 @@ export async function installCodexUserPromptHook(
         ...(options.stopCommandWindows === undefined
           ? {}
           : { commandWindows: options.stopCommandWindows }),
-        timeout: CODEX_HOOK_TIMEOUT_SECONDS,
+        timeout: HOOK_TIMEOUT_SECONDS,
         statusMessage: CODEX_COMPLEX_PROMPT_STOP_HOOK_MARKER,
       },
     ],
@@ -129,7 +129,7 @@ export function defaultHooksPath(): string {
 async function readHooksConfig(configPath: string): Promise<Record<string, unknown>> {
   try {
     const raw = await readFile(configPath, 'utf8');
-    const result = CodexHooksFileSchema.safeParse(JSON.parse(raw));
+    const result = HooksFileSchema.safeParse(JSON.parse(raw));
     if (!result.success) {
       throw new Error(`Codex hooks file must contain a JSON object: ${configPath}`);
     }

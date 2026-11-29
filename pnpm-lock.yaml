@@ -81,16 +81,16 @@ importers:
         specifier: ^3.24.2
         version: 3.25.76
     devDependencies:
-      '@codex-complex-prompt/core':
+      '@complex-prompt/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@codex-complex-prompt/protocol':
+      '@complex-prompt/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
-      '@codex-complex-prompt/server':
+      '@complex-prompt/server':
         specifier: workspace:*
         version: link:../../packages/server
-      '@codex-complex-prompt/web':
+      '@complex-prompt/web':
         specifier: workspace:*
         version: link:../web
       '@types/node':
@@ -129,13 +129,13 @@ importers:
       '@base-ui/react':
         specifier: ^1.8.0
         version: 1.8.0(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
-      '@codex-complex-prompt/core':
+      '@complex-prompt/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@codex-complex-prompt/milkdown-plugins':
+      '@complex-prompt/milkdown-plugins':
         specifier: workspace:*
         version: link:../../packages/milkdown-plugins
-      '@codex-complex-prompt/protocol':
+      '@complex-prompt/protocol':
         specifier: workspace:*
         version: link:../../packages/protocol
       '@excalidraw/excalidraw':
@@ -350,7 +350,7 @@ importers:
 
   packages/model-evaluation:
     devDependencies:
-      '@codex-complex-prompt/core':
+      '@complex-prompt/core':
         specifier: workspace:*
         version: link:../core
       '@types/node':
@@ -408,7 +408,7 @@ importers:
 
   packages/server:
     dependencies:
-      '@codex-complex-prompt/protocol':
+      '@complex-prompt/protocol':
         specifier: workspace:*
         version: link:../protocol
       '@nestjs/common':

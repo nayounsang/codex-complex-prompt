@@ -1,8 +1,8 @@
 import {
-  CodexStopHookInputSchema,
+  StopHookInputSchema,
   type FeedbackSubagentContext,
   type PromptSubmitMode,
-} from '@codex-complex-prompt/protocol';
+} from '@complex-prompt/protocol';
 
 import {
   createFeedbackLoopStateStore,
@@ -12,13 +12,13 @@ import { codexProvider } from '../../providers/codex/codex-provider.js';
 import type { HookProviderAdapter } from '../../providers/hook-provider.js';
 import { DEFAULT_BROWSER_WAIT_TIMEOUT_MS } from '../../../shared/hook-timeouts.js';
 import { startCliBridge, type CliBridgeOptions } from '../../../index.js';
-import { buildCodexFeedbackSubmissionInstruction } from '../../input/model/codex-feedback-prompt-instruction.js';
+import { buildFeedbackSubmissionInstruction } from '../../input/model/feedback-prompt-instruction.js';
 
-export type CodexStopHookOutput =
+export type StopHookOutput =
   | { readonly continue: true; readonly systemMessage?: string }
   | { readonly decision: 'block'; readonly reason: string };
 
-export interface RunCodexStopHookOptions {
+export interface RunStopHookOptions {
   readonly bridgeOptions?: Omit<
     CliBridgeOptions,
     'feedbackLoop' | 'initialMarkdown' | 'inputAdapter'
@@ -34,20 +34,20 @@ interface BrowserSubmission extends FeedbackSubagentContext {
   readonly mode: PromptSubmitMode;
 }
 
-export async function runCodexStopHook(
+export async function runStopHook(
   rawInput: string,
-  options: RunCodexStopHookOptions = {},
-): Promise<CodexStopHookOutput> {
-  let input: ReturnType<typeof CodexStopHookInputSchema.parse>;
+  options: RunStopHookOptions = {},
+): Promise<StopHookOutput> {
+  let input: ReturnType<typeof StopHookInputSchema.parse>;
   try {
-    if (rawInput.trim() === '') throw new Error('Codex Stop hook input is empty.');
+    if (rawInput.trim() === '') throw new Error('Stop hook input is empty.');
     let parsed: unknown;
     try {
       parsed = JSON.parse(rawInput);
     } catch {
-      throw new Error('Codex Stop hook input must be valid JSON.');
+      throw new Error('Stop hook input must be valid JSON.');
     }
-    input = CodexStopHookInputSchema.parse(parsed);
+    input = StopHookInputSchema.parse(parsed);
   } catch (error) {
     return continueWithMessage(error instanceof Error ? error.message : 'Invalid Stop hook input.');
   }
@@ -138,7 +138,7 @@ function buildContinuationPrompt(
   if (submission.mode === 'feedback') {
     return (
       "The user selected AI Feedback, not Submit. Apply the user's browser feedback using the instructions below.\n\n" +
-      buildCodexFeedbackSubmissionInstruction(
+      buildFeedbackSubmissionInstruction(
         submission.sendFeedbackToSubagent,
         submission.feedbackModel,
         subagent,
@@ -165,7 +165,7 @@ function buildFinalSubmissionPrompt(prompt: string, permissionMode: string | und
   );
 }
 
-function continueWithMessage(systemMessage: string): CodexStopHookOutput {
+function continueWithMessage(systemMessage: string): StopHookOutput {
   return { continue: true, systemMessage };
 }
 

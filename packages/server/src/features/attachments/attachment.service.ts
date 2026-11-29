@@ -1,6 +1,6 @@
 import { Inject, Injectable, Optional } from '@nestjs/common';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { DrawingSceneSchema } from '@codex-complex-prompt/protocol';
+import { DrawingSceneSchema } from '@complex-prompt/protocol';
 import { ATTACHMENT_STORE } from '../../runtime/tokens.js';
 import type { AttachmentStore } from '../../shared/types.js';
 import { AttachmentTokenStore } from './store/attachment-token.store.js';

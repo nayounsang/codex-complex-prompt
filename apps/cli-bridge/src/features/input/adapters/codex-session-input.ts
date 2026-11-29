@@ -1,4 +1,4 @@
-import type { FeedbackSubagentSettings } from '@codex-complex-prompt/protocol';
+import type { FeedbackSubagentSettings } from '@complex-prompt/protocol';
 
 export interface CodexSessionInputContext extends FeedbackSubagentSettings {
   readonly mode: 'edit' | 'feedback' | 'finish';

@@ -1,8 +1,8 @@
 {
-  "name": "@codex-complex-prompt/cli-bridge",
+  "name": "complex-prompt",
   "private": false,
   "version": "0.5.0",
-  "description": "A browser Markdown editor connected to Codex UserPromptSubmit and Stop hooks.",
+  "description": "A browser Markdown editor connected to agent CLI hooks.",
   "type": "module",
   "engines": {
     "node": ">=24.0.0"
@@ -10,7 +10,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nayounsang/codex-complex-prompt.git",
+    "url": "git+https://github.com/nayounsang/complex-prompt.git",
     "directory": "apps/cli-bridge"
   },
   "publishConfig": {
@@ -61,10 +61,10 @@
     "zod": "^3.24.2"
   },
   "devDependencies": {
-    "@codex-complex-prompt/core": "workspace:*",
-    "@codex-complex-prompt/protocol": "workspace:*",
-    "@codex-complex-prompt/server": "workspace:*",
-    "@codex-complex-prompt/web": "workspace:*",
+    "@complex-prompt/core": "workspace:*",
+    "@complex-prompt/protocol": "workspace:*",
+    "@complex-prompt/server": "workspace:*",
+    "@complex-prompt/web": "workspace:*",
     "@types/node": "^22.13.4",
     "@types/ws": "^8.5.14",
     "@typescript-eslint/eslint-plugin": "^8.24.0",
@@ -79,15 +79,15 @@
   },
   "main": "dist/index.js",
   "keywords": [
-    "codex",
+    "complex-prompt",
     "cli",
     "prompt",
     "hooks"
   ],
   "author": "",
   "bugs": {
-    "url": "https://github.com/nayounsang/codex-complex-prompt/issues"
+    "url": "https://github.com/nayounsang/complex-prompt/issues"
   },
-  "homepage": "https://github.com/nayounsang/codex-complex-prompt#readme",
+  "homepage": "https://github.com/nayounsang/complex-prompt#readme",
   "types": "./dist/index.d.ts"
 }

@@ -8,9 +8,9 @@
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
   "ignore": [
-    "@codex-complex-prompt/core",
-    "@codex-complex-prompt/protocol",
-    "@codex-complex-prompt/server",
-    "@codex-complex-prompt/web"
+    "@complex-prompt/core",
+    "@complex-prompt/protocol",
+    "@complex-prompt/server",
+    "@complex-prompt/web"
   ]
 }

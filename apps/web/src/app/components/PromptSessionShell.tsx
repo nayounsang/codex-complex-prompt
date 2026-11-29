@@ -9,7 +9,7 @@ import type {
   MarkdownEditorHandle,
   MediaFileOptions,
 } from '../../features/input/components/MarkdownEditor.js';
-import type { PromptTemplate } from '@codex-complex-prompt/protocol';
+import type { PromptTemplate } from '@complex-prompt/protocol';
 
 interface PromptSessionShellProps {
   readonly session: {

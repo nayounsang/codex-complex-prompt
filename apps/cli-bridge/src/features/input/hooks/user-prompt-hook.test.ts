@@ -4,7 +4,7 @@ import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { parseCodexUserPromptHookInput, runCodexUserPromptHook } from './codex-user-prompt-hook.js';
+import { parseUserPromptHookInput, runUserPromptHook } from './user-prompt-hook.js';
 import { createFeedbackLoopStateStore } from '../../feedback/state/feedback-loop-state.js';
 
 const sockets: WebSocket[] = [];
@@ -21,7 +21,7 @@ afterEach(async () => {
 
 describe('Codex UserPromptSubmit 훅 어댑터', () => {
   it('zod 계약으로 UserPromptSubmit 입력을 파싱한다', () => {
-    const input = parseCodexUserPromptHookInput(
+    const input = parseUserPromptHookInput(
       JSON.stringify({ hook_event_name: 'UserPromptSubmit', prompt: '$complex-prompt 요청' }),
     );
 
@@ -29,8 +29,8 @@ describe('Codex UserPromptSubmit 훅 어댑터', () => {
   });
 
   it('빈 입력과 malformed JSON을 Codex를 막지 않는 결과로 변환한다', async () => {
-    const empty = await runCodexUserPromptHook('');
-    const malformed = await runCodexUserPromptHook('{not-json');
+    const empty = await runUserPromptHook('');
+    const malformed = await runUserPromptHook('{not-json');
 
     expect(empty).toMatchObject({ continue: true });
     expect(empty.systemMessage).toContain('empty');
@@ -39,7 +39,7 @@ describe('Codex UserPromptSubmit 훅 어댑터', () => {
   });
 
   it('복합 명령이 아니면 브라우저를 열지 않는다', async () => {
-    const result = await runCodexUserPromptHook(
+    const result = await runUserPromptHook(
       JSON.stringify({ hook_event_name: 'UserPromptSubmit', prompt: '일반 요청' }),
       { bridgeOptions: { openBrowser: () => Promise.reject(new Error('must not open')) } },
     );
@@ -48,7 +48,7 @@ describe('Codex UserPromptSubmit 훅 어댑터', () => {
   });
 
   it('프롬프트 중간에 포함된 호출 문자열은 브라우저를 열지 않는다', async () => {
-    const result = await runCodexUserPromptHook(
+    const result = await runUserPromptHook(
       JSON.stringify({ prompt: '설명에 $complex-prompt 문자열이 포함된 일반 요청' }),
       { bridgeOptions: { openBrowser: () => Promise.reject(new Error('must not open')) } },
     );
@@ -58,18 +58,15 @@ describe('Codex UserPromptSubmit 훅 어댑터', () => {
 
   it('/complex-prompt 호출도 브라우저 명령으로 연결한다', async () => {
     let browserUrl: string | undefined;
-    const resultPromise = runCodexUserPromptHook(
-      JSON.stringify({ prompt: '/complex-prompt 요청' }),
-      {
-        timeoutMs: 2_000,
-        bridgeOptions: {
-          openBrowser: (url) => {
-            browserUrl = url;
-            return Promise.resolve();
-          },
+    const resultPromise = runUserPromptHook(JSON.stringify({ prompt: '/complex-prompt 요청' }), {
+      timeoutMs: 2_000,
+      bridgeOptions: {
+        openBrowser: (url) => {
+          browserUrl = url;
+          return Promise.resolve();
         },
       },
-    );
+    });
 
     await waitFor(() => browserUrl !== undefined);
     if (browserUrl === undefined) throw new Error('Browser URL was not captured.');
@@ -106,7 +103,7 @@ describe('Codex UserPromptSubmit 훅 어댑터', () => {
     const projectDirectory = await mkdtemp(join(tmpdir(), 'codex-template-project-'));
     temporaryDirectories.push(projectDirectory);
     let browserUrl: string | undefined;
-    const resultPromise = runCodexUserPromptHook(
+    const resultPromise = runUserPromptHook(
       JSON.stringify({ cwd: projectDirectory, prompt: '$complex-prompt 요청' }),
       {
         timeoutMs: 2_000,
@@ -152,14 +149,14 @@ describe('Codex UserPromptSubmit 훅 어댑터', () => {
   });
 
   it('로컬 Markdown 파일 경로를 받으면 파일 내용을 브라우저 초기값으로 전달한다', async () => {
-    const directory = await mkdtemp(join(tmpdir(), 'codex-complex-prompt-hook-'));
+    const directory = await mkdtemp(join(tmpdir(), 'complex-prompt-hook-'));
     temporaryDirectories.push(directory);
     const filePath = join(directory, 'prompt input.md');
     const markdown = '# 파일 입력\n\n한글과 특수문자: &?#';
     await writeFile(filePath, markdown, 'utf8');
 
     let browserUrl: string | undefined;
-    const resultPromise = runCodexUserPromptHook(
+    const resultPromise = runUserPromptHook(
       JSON.stringify({ prompt: `$complex-prompt ${filePath}` }),
       {
         timeoutMs: 2_000,
@@ -203,7 +200,7 @@ describe('Codex UserPromptSubmit 훅 어댑터', () => {
       hookSpecificOutput: {
         hookEventName: 'UserPromptSubmit',
         additionalContext:
-          'Execute the following command supplied by the user through the Codex Complex Prompt editor:\n\n파일을 바탕으로 작업해줘',
+          'Execute the following command supplied by the user through the Complex Prompt editor:\n\n파일을 바탕으로 작업해줘',
       },
     });
     await expect(readFile(filePath, 'utf8')).resolves.toBe(markdown);
@@ -211,7 +208,7 @@ describe('Codex UserPromptSubmit 훅 어댑터', () => {
 
   it('복합 명령을 브라우저에서 입력하면 additionalContext로 반환한다', async () => {
     let browserUrl: string | undefined;
-    const resultPromise = runCodexUserPromptHook(
+    const resultPromise = runUserPromptHook(
       JSON.stringify({ hook_event_name: 'UserPromptSubmit', prompt: '$complex-prompt 요청' }),
       {
         timeoutMs: 2_000,
@@ -252,7 +249,7 @@ describe('Codex UserPromptSubmit 훅 어댑터', () => {
       hookSpecificOutput: {
         hookEventName: 'UserPromptSubmit',
         additionalContext:
-          'Execute the following command supplied by the user through the Codex Complex Prompt editor:\n\n테스트를 실행해줘',
+          'Execute the following command supplied by the user through the Complex Prompt editor:\n\n테스트를 실행해줘',
       },
     });
     await expect(resultMessage).resolves.toEqual([
@@ -270,7 +267,7 @@ describe('Codex UserPromptSubmit 훅 어댑터', () => {
     const feedbackLoopStateStore = createFeedbackLoopStateStore(directory);
     const sessionId = 'feedback-loop-session';
     let browserUrl: string | undefined;
-    const resultPromise = runCodexUserPromptHook(
+    const resultPromise = runUserPromptHook(
       JSON.stringify({
         hook_event_name: 'UserPromptSubmit',
         session_id: sessionId,
@@ -343,7 +340,7 @@ describe('Codex UserPromptSubmit 훅 어댑터', () => {
 
   it('Plan Mode에서 최종 Submit하면 계획만 작성하고 승인을 요청한다', async () => {
     let browserUrl: string | undefined;
-    const resultPromise = runCodexUserPromptHook(
+    const resultPromise = runUserPromptHook(
       JSON.stringify({
         hook_event_name: 'UserPromptSubmit',
         permission_mode: 'plan',
@@ -395,32 +392,25 @@ describe('Codex UserPromptSubmit 훅 어댑터', () => {
   });
 
   it('브라우저를 열 수 없으면 systemMessage와 함께 계속 진행한다', async () => {
-    const result = await runCodexUserPromptHook(
-      JSON.stringify({ prompt: '$complex-prompt 요청' }),
-      { bridgeOptions: { openBrowser: () => Promise.reject(new Error('browser unavailable')) } },
-    );
+    const result = await runUserPromptHook(JSON.stringify({ prompt: '$complex-prompt 요청' }), {
+      bridgeOptions: { openBrowser: () => Promise.reject(new Error('browser unavailable')) },
+    });
 
     expect(result).toMatchObject({ continue: true });
     expect(result.systemMessage).toContain('could not be opened');
   });
 
   it('timeout과 취소를 systemMessage로 보고한다', async () => {
-    const timeout = await runCodexUserPromptHook(
-      JSON.stringify({ prompt: '$complex-prompt 요청' }),
-      {
-        timeoutMs: 20,
-        bridgeOptions: { openBrowser: () => Promise.resolve() },
-      },
-    );
+    const timeout = await runUserPromptHook(JSON.stringify({ prompt: '$complex-prompt 요청' }), {
+      timeoutMs: 20,
+      bridgeOptions: { openBrowser: () => Promise.resolve() },
+    });
     const controller = new AbortController();
-    const cancelledPromise = runCodexUserPromptHook(
-      JSON.stringify({ prompt: '$complex-prompt 요청' }),
-      {
-        signal: controller.signal,
-        timeoutMs: 2_000,
-        bridgeOptions: { openBrowser: () => Promise.resolve() },
-      },
-    );
+    const cancelledPromise = runUserPromptHook(JSON.stringify({ prompt: '$complex-prompt 요청' }), {
+      signal: controller.signal,
+      timeoutMs: 2_000,
+      bridgeOptions: { openBrowser: () => Promise.resolve() },
+    });
     controller.abort();
     const cancelled = await cancelledPromise;
 
@@ -429,22 +419,16 @@ describe('Codex UserPromptSubmit 훅 어댑터', () => {
   });
 
   it('잘못된 timeout과 이미 취소된 신호를 systemMessage로 보고한다', async () => {
-    const timeout = await runCodexUserPromptHook(
-      JSON.stringify({ prompt: '$complex-prompt 요청' }),
-      {
-        timeoutMs: 0,
-        bridgeOptions: { openBrowser: () => Promise.resolve() },
-      },
-    );
+    const timeout = await runUserPromptHook(JSON.stringify({ prompt: '$complex-prompt 요청' }), {
+      timeoutMs: 0,
+      bridgeOptions: { openBrowser: () => Promise.resolve() },
+    });
     const controller = new AbortController();
     controller.abort();
-    const cancelled = await runCodexUserPromptHook(
-      JSON.stringify({ prompt: '$complex-prompt 요청' }),
-      {
-        signal: controller.signal,
-        bridgeOptions: { openBrowser: () => Promise.resolve() },
-      },
-    );
+    const cancelled = await runUserPromptHook(JSON.stringify({ prompt: '$complex-prompt 요청' }), {
+      signal: controller.signal,
+      bridgeOptions: { openBrowser: () => Promise.resolve() },
+    });
 
     expect(timeout.systemMessage).toContain('positive integer');
     expect(cancelled.systemMessage).toContain('cancelled');

@@ -1,4 +1,4 @@
-# `@codex-complex-prompt/milkdown-plugins`
+# `@complex-prompt/milkdown-plugins`
 
 Private workspace integrations between Milkdown and React UI for shared replacements, Mermaid diagrams, and media. Import them through the `./shared`, `./mermaid/*`, and `./media/*` entrypoints.
 
@@ -9,7 +9,7 @@ This package is private and is not published to npm. Add it to a consuming works
 ```json
 {
   "dependencies": {
-    "@codex-complex-prompt/milkdown-plugins": "workspace:*",
+    "@complex-prompt/milkdown-plugins": "workspace:*",
     "@mermaid-editor-sdk/ui": "^0.2.0",
     "@milkdown/crepe": "^7.22.1",
     "@milkdown/kit": "^7.22.1",
@@ -24,13 +24,13 @@ The app owns lazy loading and imports `@mermaid-editor-sdk/ui/style.css` with th
 
 ## Architecture
 
-| Entry point                                           | Provides                                                | Requirements                                                            |
-| ----------------------------------------------------- | ------------------------------------------------------- | ----------------------------------------------------------------------- |
-| `@codex-complex-prompt/milkdown-plugins/shared`       | Shared replacement metadata                             | None                                                                    |
-| `@codex-complex-prompt/milkdown-plugins/mermaid/core` | Preview helpers, error boundary, and Milkdown commands  | `@milkdown/crepe`, `@milkdown/kit`, React, and browser DOM              |
-| `@codex-complex-prompt/milkdown-plugins/mermaid/ui`   | Mermaid React components                                | React, React DOM, `lucide-react`, `@mermaid-editor-sdk/ui`, browser DOM |
-| `@codex-complex-prompt/milkdown-plugins/media/core`   | MIME detection from data URLs and HTTP response headers | Browser Fetch API                                                       |
-| `@codex-complex-prompt/milkdown-plugins/media/ui`     | Image and video React renderer                          | React and browser DOM                                                   |
+| Entry point                                     | Provides                                                | Requirements                                                            |
+| ----------------------------------------------- | ------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `@complex-prompt/milkdown-plugins/shared`       | Shared replacement metadata                             | None                                                                    |
+| `@complex-prompt/milkdown-plugins/mermaid/core` | Preview helpers, error boundary, and Milkdown commands  | `@milkdown/crepe`, `@milkdown/kit`, React, and browser DOM              |
+| `@complex-prompt/milkdown-plugins/mermaid/ui`   | Mermaid React components                                | React, React DOM, `lucide-react`, `@mermaid-editor-sdk/ui`, browser DOM |
+| `@complex-prompt/milkdown-plugins/media/core`   | MIME detection from data URLs and HTTP response headers | Browser Fetch API                                                       |
+| `@complex-prompt/milkdown-plugins/media/ui`     | Image and video React renderer                          | React and browser DOM                                                   |
 
 `MediaRenderer` receives a Markdown image destination, its resolved MIME type, and `alt` text. Use `resolveMediaMimeType` to read the MIME type embedded in a `data:` URL or the `Content-Type` returned by an HTTP `HEAD` request. Cross-origin media servers must support `HEAD` and allow the app origin through CORS; otherwise MIME resolution fails and the host displays “Media unavailable.” The host resolves authenticated attachment URLs and provides `renderEmpty` and `renderError` UI. Supported video types are MP4, QuickTime, and WebM; other non-image paths go through the error callback.
 
@@ -41,7 +41,7 @@ The app owns lazy loading and imports `@mermaid-editor-sdk/ui/style.css` with th
 Use `MERMAID_UI_REPLACEMENT_MODEL` for the Mermaid code-block language and replacement marker:
 
 ```ts
-import { MERMAID_UI_REPLACEMENT_MODEL } from '@codex-complex-prompt/milkdown-plugins/shared';
+import { MERMAID_UI_REPLACEMENT_MODEL } from '@complex-prompt/milkdown-plugins/shared';
 
 const isMermaid = language === MERMAID_UI_REPLACEMENT_MODEL.language;
 const marker = MERMAID_UI_REPLACEMENT_MODEL.kind;
@@ -60,12 +60,12 @@ import { useState } from 'react';
 import {
   createMermaidPreviewTargets,
   replaceMermaidBlock,
-} from '@codex-complex-prompt/milkdown-plugins/mermaid/core';
-import type { MermaidDiagramTarget } from '@codex-complex-prompt/milkdown-plugins/mermaid/core';
+} from '@complex-prompt/milkdown-plugins/mermaid/core';
+import type { MermaidDiagramTarget } from '@complex-prompt/milkdown-plugins/mermaid/core';
 import {
   MermaidDiagramCard,
   MermaidDiagramDialog,
-} from '@codex-complex-prompt/milkdown-plugins/mermaid/ui';
+} from '@complex-prompt/milkdown-plugins/mermaid/ui';
 
 // Inside the consuming editor component, which provides the values below.
 const [editingTarget, setEditingTarget] = useState<MermaidDiagramTarget | null>(null);

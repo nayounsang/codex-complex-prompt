@@ -3,12 +3,12 @@ import {
   removeCodexUserPromptHook,
 } from '../../setup/hooks/codex-hook-config.js';
 import {
-  CODEX_COMPLEX_PROMPT_NAME,
   installCodexPrompt,
   installCodexSkill,
   removeCodexPrompt,
   removeCodexSkill,
 } from '../../setup/prompts/codex-prompt-config.js';
+import { COMPLEX_PROMPT_NAME } from '../../setup/prompts/prompt-name.js';
 import {
   hookPlannotatorStopCommand,
   hookPromptCommand,
@@ -47,7 +47,7 @@ export const codexProvider: HookProviderAdapter = {
           changed: hooks.changed,
         },
         {
-          description: `$${CODEX_COMPLEX_PROMPT_NAME} skill`,
+          description: `$${COMPLEX_PROMPT_NAME} skill`,
           path: skill.skillPath,
           changed: skill.changed,
         },
@@ -72,7 +72,7 @@ export const codexProvider: HookProviderAdapter = {
           changed: hooks.changed,
         },
         {
-          description: `$${CODEX_COMPLEX_PROMPT_NAME} skill`,
+          description: `$${COMPLEX_PROMPT_NAME} skill`,
           path: skill.skillPath,
           changed: skill.changed,
         },

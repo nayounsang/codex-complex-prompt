@@ -1,6 +1,6 @@
 # Adding Model Evaluation Cases
 
-`@codex-complex-prompt/model-evaluation` uses the product's feedback payload and sends it directly to the local Codex CLI to evaluate the response. It does not need to capture selections through the browser UI or install the product hook.
+`@complex-prompt/model-evaluation` uses the product's feedback payload and sends it directly to the local Codex CLI to evaluate the response. It does not need to capture selections through the browser UI or install the product hook.
 
 ## Evaluation components
 
@@ -38,7 +38,7 @@ If the source document changes, update the offsets and quote together. If range 
 Declare a `ModelEvaluationCase` in `packages/model-evaluation/src/cases/`.
 
 ```ts
-import type { FeedbackAnnotation } from '@codex-complex-prompt/core';
+import type { FeedbackAnnotation } from '@complex-prompt/core';
 import { selectedFeedbackApplied } from '../criteria/selected-feedback-applied.js';
 import { outsideSelectionUnchanged } from '../criteria/outside-selection-unchanged.js';
 import { configureCriterion, type ModelEvaluationCase } from '../types.js';
@@ -119,8 +119,8 @@ Criteria should evaluate only the context and options they receive; they should 
 From the repository root, run the criterion unit tests first. To run a model evaluation, use an environment with an authenticated `codex` CLI on `PATH`.
 
 ```sh
-pnpm --filter @codex-complex-prompt/model-evaluation test
-pnpm --filter @codex-complex-prompt/model-evaluation eval example-feedback-scope
+pnpm --filter @complex-prompt/model-evaluation test
+pnpm --filter @complex-prompt/model-evaluation eval example-feedback-scope
 ```
 
 Model output is saved to a new temporary directory and does not overwrite workspace files.

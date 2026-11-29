@@ -1,4 +1,4 @@
-import type { FeedbackModelCatalogEntry } from '@codex-complex-prompt/protocol';
+import type { FeedbackModelCatalogEntry } from '@complex-prompt/protocol';
 
 const EFFORTS = [
   { effort: 'low', description: 'Fastest responses with lighter reasoning.' },

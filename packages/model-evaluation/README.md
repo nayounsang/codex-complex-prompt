@@ -1,4 +1,4 @@
-# `@codex-complex-prompt/model-evaluation`
+# `@complex-prompt/model-evaluation`
 
 This internal package evaluates real Codex CLI responses without opening a browser or invoking a hook. It builds the same feedback annotations as the product, passes them to the serializer, and checks model responses against reusable criteria.
 
@@ -14,17 +14,17 @@ For usage instructions, see the [documentation](../../docs/manual-feedback-model
 
 ```sh
 # List registered cases
-pnpm --filter @codex-complex-prompt/model-evaluation run cases
+pnpm --filter @complex-prompt/model-evaluation run cases
 
 # Run criterion unit tests
-pnpm --filter @codex-complex-prompt/model-evaluation test
+pnpm --filter @complex-prompt/model-evaluation test
 
 # Run a case against the local model
-pnpm --filter @codex-complex-prompt/model-evaluation eval selection-feedback-scope
+pnpm --filter @complex-prompt/model-evaluation eval selection-feedback-scope
 
 # Run type checking and lint
-pnpm --filter @codex-complex-prompt/model-evaluation typecheck
-pnpm --filter @codex-complex-prompt/model-evaluation lint
+pnpm --filter @complex-prompt/model-evaluation typecheck
+pnpm --filter @complex-prompt/model-evaluation lint
 ```
 
 Codex runs in a read-only sandbox. The runner prints each criterion's result and the paths to the original fixture, revised Markdown, and Codex JSONL trace. It keeps the output files in a temporary directory and prints that directory's path for inspection.

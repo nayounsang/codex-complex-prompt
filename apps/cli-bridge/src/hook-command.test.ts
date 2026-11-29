@@ -3,8 +3,8 @@ import { Readable } from 'node:stream';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { runCodexPlannotatorStopHook } from './features/feedback/hooks/codex-plannotator-stop-hook.js';
-import { runCodexStopHook } from './features/feedback/hooks/codex-stop-hook.js';
-import { runCodexUserPromptHook } from './features/input/hooks/codex-user-prompt-hook.js';
+import { runStopHook } from './features/feedback/hooks/stop-hook.js';
+import { runUserPromptHook } from './features/input/hooks/user-prompt-hook.js';
 import {
   hookPlannotatorStopCommand,
   hookPromptCommand,
@@ -13,10 +13,10 @@ import {
   runHookCommand,
 } from './hook-command.js';
 
-vi.mock('./features/input/hooks/codex-user-prompt-hook.js', () => ({
-  runCodexUserPromptHook: vi.fn(),
+vi.mock('./features/input/hooks/user-prompt-hook.js', () => ({
+  runUserPromptHook: vi.fn(),
 }));
-vi.mock('./features/feedback/hooks/codex-stop-hook.js', () => ({ runCodexStopHook: vi.fn() }));
+vi.mock('./features/feedback/hooks/stop-hook.js', () => ({ runStopHook: vi.fn() }));
 vi.mock('./features/feedback/hooks/codex-plannotator-stop-hook.js', () => ({
   runCodexPlannotatorStopHook: vi.fn(),
 }));
@@ -59,12 +59,12 @@ afterEach(() => {
 describe('hook command dispatch', () => {
   it('routes prompt input to the prompt hook and prints its response', async () => {
     setStdin('{"hook_event_name":"UserPromptSubmit"}');
-    vi.mocked(runCodexUserPromptHook).mockResolvedValue({ continue: true });
+    vi.mocked(runUserPromptHook).mockResolvedValue({ continue: true });
     const write = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
 
     await expect(runHookCommand(['hook', 'prompt'])).resolves.toBe(true);
 
-    expect(runCodexUserPromptHook).toHaveBeenCalledWith('{"hook_event_name":"UserPromptSubmit"}', {
+    expect(runUserPromptHook).toHaveBeenCalledWith('{"hook_event_name":"UserPromptSubmit"}', {
       provider: expect.objectContaining({ id: 'codex' }),
     });
     expect(write).toHaveBeenCalledWith('{"continue":true}\n');
@@ -72,12 +72,12 @@ describe('hook command dispatch', () => {
 
   it('routes stop input to the stop hook and prints its response', async () => {
     setStdinChunks([Buffer.from('{"hook_event_name":"'), 'Stop"}']);
-    vi.mocked(runCodexStopHook).mockResolvedValue({ continue: true });
+    vi.mocked(runStopHook).mockResolvedValue({ continue: true });
     const write = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
 
     await expect(runHookCommand(['hook', 'stop'])).resolves.toBe(true);
 
-    expect(runCodexStopHook).toHaveBeenCalledWith('{"hook_event_name":"Stop"}', {
+    expect(runStopHook).toHaveBeenCalledWith('{"hook_event_name":"Stop"}', {
       provider: expect.objectContaining({ id: 'codex' }),
     });
     expect(write).toHaveBeenCalledWith('{"continue":true}\n');
@@ -85,12 +85,12 @@ describe('hook command dispatch', () => {
 
   it('passes the Claude provider to the stop hook when --claude is given', async () => {
     setStdin('{"hook_event_name":"Stop"}');
-    vi.mocked(runCodexStopHook).mockResolvedValue({ continue: true });
+    vi.mocked(runStopHook).mockResolvedValue({ continue: true });
     vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
 
     await expect(runHookCommand(['hook', 'stop', '--claude'])).resolves.toBe(true);
 
-    expect(runCodexStopHook).toHaveBeenCalledWith('{"hook_event_name":"Stop"}', {
+    expect(runStopHook).toHaveBeenCalledWith('{"hook_event_name":"Stop"}', {
       provider: expect.objectContaining({ id: 'claude' }),
     });
   });

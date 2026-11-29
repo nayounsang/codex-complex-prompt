@@ -1,10 +1,7 @@
 import { useCallback, useState } from 'react';
-import { serializeFeedback } from '@codex-complex-prompt/core/feedback';
-import { countPromptCharacters, MAX_PROMPT_LENGTH } from '@codex-complex-prompt/protocol';
-import type {
-  FeedbackSubagentContext,
-  FeedbackSubagentSettings,
-} from '@codex-complex-prompt/protocol';
+import { serializeFeedback } from '@complex-prompt/core/feedback';
+import { countPromptCharacters, MAX_PROMPT_LENGTH } from '@complex-prompt/protocol';
+import type { FeedbackSubagentContext, FeedbackSubagentSettings } from '@complex-prompt/protocol';
 
 import type { PromptResult } from '../../session/hooks/bridge-session/bridge-session-types.js';
 import type { FeedbackAnnotation } from '../model/feedback-types.js';

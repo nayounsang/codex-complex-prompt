@@ -3,7 +3,7 @@ import { lstat, mkdir, open, readdir, realpath, rename, unlink } from 'node:fs/p
 import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
 
-import type { PromptTemplate } from '@codex-complex-prompt/protocol';
+import type { PromptTemplate } from '@complex-prompt/protocol';
 import { parseTemplate, serializeTemplate, templateDefinitions } from './template-format.js';
 
 const UUID_TEMPLATE_FILENAME = /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}\.md$/i;

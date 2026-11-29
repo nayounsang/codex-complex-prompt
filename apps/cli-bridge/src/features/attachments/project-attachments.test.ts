@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { afterEach, describe, expect, it } from 'vitest';
-import { MAX_ATTACHMENT_VIDEO_BYTES } from '@codex-complex-prompt/protocol';
+import { MAX_ATTACHMENT_VIDEO_BYTES } from '@complex-prompt/protocol';
 
 import {
   createProjectAttachmentStore,

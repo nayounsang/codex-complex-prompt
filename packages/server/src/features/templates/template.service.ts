@@ -3,7 +3,7 @@ import {
   encodeServerMessage,
   type PromptTemplate,
   type ServerMessage,
-} from '@codex-complex-prompt/protocol';
+} from '@complex-prompt/protocol';
 import type { WebSocket } from 'ws';
 
 import { BRIDGE_OPTIONS, TEMPLATE_STORE } from '../../runtime/tokens.js';

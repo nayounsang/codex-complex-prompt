@@ -14,7 +14,7 @@ import {
   installCodexUserPromptHook,
   removeCodexUserPromptHook,
 } from './codex-hook-config.js';
-import { CODEX_HOOK_TIMEOUT_SECONDS } from '../../../shared/hook-timeouts.js';
+import { HOOK_TIMEOUT_SECONDS } from '../../../shared/hook-timeouts.js';
 
 const temporaryDirectories: string[] = [];
 
@@ -73,7 +73,7 @@ describe('Codex UserPromptSubmit 훅 설정', () => {
         {
           type: 'command',
           command: 'complex-prompt hook stop',
-          timeout: CODEX_HOOK_TIMEOUT_SECONDS,
+          timeout: HOOK_TIMEOUT_SECONDS,
           statusMessage: CODEX_COMPLEX_PROMPT_STOP_HOOK_MARKER,
         },
       ],
@@ -84,7 +84,7 @@ describe('Codex UserPromptSubmit 훅 설정', () => {
           {
             type: 'command',
             command: 'complex-prompt hook prompt',
-            timeout: CODEX_HOOK_TIMEOUT_SECONDS,
+            timeout: HOOK_TIMEOUT_SECONDS,
             statusMessage: CODEX_COMPLEX_PROMPT_HOOK_MARKER,
           },
         ],
@@ -185,7 +185,7 @@ describe('Codex UserPromptSubmit 훅 설정', () => {
               {
                 type: 'command',
                 command: 'complex-prompt hook stop',
-                timeout: CODEX_HOOK_TIMEOUT_SECONDS,
+                timeout: HOOK_TIMEOUT_SECONDS,
                 statusMessage: CODEX_COMPLEX_PROMPT_STOP_HOOK_MARKER,
               },
             ],
@@ -197,7 +197,7 @@ describe('Codex UserPromptSubmit 훅 설정', () => {
               {
                 type: 'command',
                 command: 'complex-prompt hook prompt',
-                timeout: CODEX_HOOK_TIMEOUT_SECONDS,
+                timeout: HOOK_TIMEOUT_SECONDS,
                 statusMessage: CODEX_COMPLEX_PROMPT_HOOK_MARKER,
               },
             ],
@@ -328,7 +328,7 @@ async function createConfig(config: Record<string, unknown>): Promise<string> {
 }
 
 async function createDirectory(): Promise<string> {
-  const directory = await mkdtemp(join(tmpdir(), 'codex-hooks-test-'));
+  const directory = await mkdtemp(join(tmpdir(), 'hook-inputs-test-'));
   temporaryDirectories.push(directory);
   return directory;
 }
