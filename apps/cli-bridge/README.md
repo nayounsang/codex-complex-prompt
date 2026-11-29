@@ -5,12 +5,12 @@ A browser-based document editor for **Codex CLI and Claude Code**. Draft and rev
 ## Install
 
 ```bash
-npx complex-prompt hook install
+npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook install
 ```
 
 Restart Codex CLI. If it asks you to review the newly registered hook, open `/hooks` and approve it. The installer keeps your existing hooks and registers this one alongside them.
 
-For Claude Code, run `npx complex-prompt hook install --claude`, restart Claude Code, and use `/complex-prompt <request>`. Remove the integration with `npx complex-prompt hook remove --claude`.
+For Claude Code, run `npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook install --claude`, restart Claude Code, and use `/complex-prompt <request>`. Remove the integration with `npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook remove --claude`.
 
 ## Use
 
@@ -26,10 +26,10 @@ Plain text becomes the editor draft. A `.md` or `.txt` file path loads that file
 
 ```bash
 # Preview the changes before applying them.
-npx complex-prompt hook install --dry-run
+npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook install --dry-run
 
 # Remove the items installed by this package. Other hooks and settings are preserved.
-npx complex-prompt hook remove
+npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook remove
 ```
 
 See the [project README](https://github.com/nayounsang/complex-prompt#readme) for usage details and the [development guide](https://github.com/nayounsang/complex-prompt/blob/main/docs/development.md) for contributor instructions.

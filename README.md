@@ -25,7 +25,7 @@ flowchart LR
 ### Install
 
 ```bash
-npx complex-prompt hook install
+npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook install
 ```
 
 Restart Codex CLI after installation. If Codex asks you to review the newly registered hook, open `/hooks` in the Codex input and approve it. The installer keeps your existing Codex hooks and registers this one alongside them.
@@ -33,10 +33,10 @@ Restart Codex CLI after installation. If Codex asks you to review the newly regi
 #### Claude Code
 
 ```bash
-npx complex-prompt hook install --claude
+npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook install --claude
 ```
 
-This adds the `UserPromptSubmit` and `Stop` hooks to `~/.claude/settings.json` (or `$CLAUDE_CONFIG_DIR/settings.json`) and installs the `/complex-prompt` skill in the corresponding `skills` directory. Restart Claude Code, then run `/complex-prompt <request>`. Remove it with `npx complex-prompt hook remove --claude`.
+This adds the `UserPromptSubmit` and `Stop` hooks to `~/.claude/settings.json` (or `$CLAUDE_CONFIG_DIR/settings.json`) and installs the `/complex-prompt` skill in the corresponding `skills` directory. Restart Claude Code, then run `/complex-prompt <request>`. Remove it with `npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook remove --claude`.
 
 ### Use the skill
 
@@ -83,13 +83,13 @@ Paste or drop a local MP4, MOV, or WebM file into the editor to attach it and sh
 Preview the changes before installing:
 
 ```bash
-npx complex-prompt hook install --dry-run
+npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook install --dry-run
 ```
 
 Remove the Complex Prompt hooks and skills installed by this package. Other users' hooks and settings are left alone.
 
 ```bash
-npx complex-prompt hook remove
+npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook remove
 ```
 
 ## Development and contribution

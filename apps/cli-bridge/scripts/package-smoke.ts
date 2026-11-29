@@ -44,7 +44,7 @@ try {
       cwd: temporaryDir,
     },
   );
-  const packageRoot = join(temporaryDir, 'node_modules/complex-prompt');
+  const packageRoot = join(temporaryDir, 'node_modules/@complex-prompt/cli-bridge');
   const packageJson = JSON.parse(await readFile(join(packageRoot, 'package.json'), 'utf8')) as {
     bin?: Record<string, string>;
     dependencies?: Record<string, string>;

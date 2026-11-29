@@ -14,7 +14,7 @@
     "test": "turbo test",
     "test:coverage": "turbo test:coverage",
     "build": "turbo build",
-    "package:smoke": "pnpm build && pnpm --filter complex-prompt package:smoke",
+    "package:smoke": "pnpm build && pnpm --filter @complex-prompt/cli-bridge package:smoke",
     "update-codex-plugin": "node scripts/update-codex-plugin.mjs",
     "changeset": "changeset",
     "changeset:status": "changeset status",

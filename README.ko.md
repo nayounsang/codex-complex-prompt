@@ -25,7 +25,7 @@ flowchart LR
 ### 설치
 
 ```bash
-npx complex-prompt hook install
+npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook install
 ```
 
 설치가 끝나면 Codex CLI를 재시작합니다. 처음 등록한 훅을 검토하라는 안내가 나오면 Codex 입력창에서 `/hooks`를 열어 확인하고 승인하세요. 설치기는 기존 Codex 훅을 지우지 않고 새 훅을 함께 등록합니다.
@@ -33,10 +33,10 @@ npx complex-prompt hook install
 #### Claude Code
 
 ```bash
-npx complex-prompt hook install --claude
+npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook install --claude
 ```
 
-`~/.claude/settings.json`(또는 `$CLAUDE_CONFIG_DIR/settings.json`)에 `UserPromptSubmit`·`Stop` 훅을 추가하고 해당 `skills` 디렉터리에 `/complex-prompt` 스킬을 설치합니다. Claude Code를 재시작한 뒤 `/complex-prompt <요청>`으로 사용합니다. 제거는 `npx complex-prompt hook remove --claude`로 합니다.
+`~/.claude/settings.json`(또는 `$CLAUDE_CONFIG_DIR/settings.json`)에 `UserPromptSubmit`·`Stop` 훅을 추가하고 해당 `skills` 디렉터리에 `/complex-prompt` 스킬을 설치합니다. Claude Code를 재시작한 뒤 `/complex-prompt <요청>`으로 사용합니다. 제거는 `npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook remove --claude`로 합니다.
 
 ### 스킬 사용법
 
@@ -86,13 +86,13 @@ MP4, MOV, WebM 동영상 파일을 에디터에 붙여넣거나 드롭하면 첨
 설치 전에 변경 내용을 확인하려면 다음 명령을 사용하세요.
 
 ```bash
-npx complex-prompt hook install --dry-run
+npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook install --dry-run
 ```
 
 설치한 Complex Prompt 항목을 제거하려면 다음을 실행합니다. 다른 사용자의 훅과 설정은 제거하지 않습니다.
 
 ```bash
-npx complex-prompt hook remove
+npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook remove
 ```
 
 ## 개발 및 기여

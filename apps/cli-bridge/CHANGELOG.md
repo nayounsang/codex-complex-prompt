@@ -1,4 +1,4 @@
-# complex-prompt
+# @complex-prompt/cli-bridge
 
 ## 0.5.0
 
