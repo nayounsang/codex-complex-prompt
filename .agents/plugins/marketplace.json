@@ -9,7 +9,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/nayounsang/younsang-codex-plugin.git",
-        "sha": "b7e33c74601f46fcd9bf58d33c721412751e0236"
+        "sha": "64de10073a664fd40fd5835bfa9d79355f66bb3d"
       },
       "policy": {
         "installation": "INSTALLED_BY_DEFAULT",
