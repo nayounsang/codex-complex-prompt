@@ -38,6 +38,10 @@ npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook insta
 
 `~/.claude/settings.json`(또는 `$CLAUDE_CONFIG_DIR/settings.json`)에 `UserPromptSubmit`·`Stop` 훅을 추가하고 해당 `skills` 디렉터리에 `/complex-prompt` 스킬을 설치합니다. Claude Code를 재시작한 뒤 `/complex-prompt <요청>`으로 사용합니다. 제거는 `npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook remove --claude`로 합니다.
 
+같은 훅이 Claude 데스크톱 앱의 Code 탭에서도 실행됩니다. 설치 후 앱을 재시작하고 Code 세션에서 `/complex-prompt <요청>`을 실행하세요.
+
+데스크톱 앱은 대화형 셸의 `PATH` 없이 훅을 실행하므로, 설치된 훅은 `hook install`을 실행한 Node.js를 절대 경로로 호출합니다. 해당 Node.js 버전을 지우거나 패키지 위치를 옮겼다면 `hook install`을 다시 실행하세요.
+
 ### 스킬 사용법
 
 ```text

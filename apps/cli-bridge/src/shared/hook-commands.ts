@@ -1,23 +1,20 @@
-/** Builds the shell commands that agent hook settings use to call this CLI. */
+/**
+ * Builds the shell commands that agent hook settings use to call this CLI.
+ *
+ * The commands pin the Node.js executable that ran `hook install` instead of relying on the
+ * entrypoint's `#!/usr/bin/env node` shebang. Desktop apps (Claude Desktop, Codex Desktop) start
+ * hooks without the user's interactive shell PATH, where `node` may be missing or an older version.
+ */
 export function hookPromptCommand(): string {
-  const entrypoint = process.argv[1];
-  return entrypoint === undefined
-    ? 'complex-prompt hook prompt'
-    : `${quoteShell(entrypoint)} hook prompt`;
+  return hookShellCommand('prompt');
 }
 
 export function hookStopCommand(): string {
-  const entrypoint = process.argv[1];
-  return entrypoint === undefined
-    ? 'complex-prompt hook stop'
-    : `${quoteShell(entrypoint)} hook stop`;
+  return hookShellCommand('stop');
 }
 
 export function hookPlannotatorStopCommand(): string {
-  const entrypoint = process.argv[1];
-  return entrypoint === undefined
-    ? 'complex-prompt hook plannotator-stop'
-    : `${quoteShell(entrypoint)} hook plannotator-stop`;
+  return hookShellCommand('plannotator-stop');
 }
 
 export function hookWindowsCommand(subcommand: string): string {
@@ -25,6 +22,13 @@ export function hookWindowsCommand(subcommand: string): string {
   return entrypoint === undefined
     ? `complex-prompt hook ${subcommand}`
     : `${quoteWindows(process.execPath)} ${quoteWindows(entrypoint)} hook ${subcommand}`;
+}
+
+function hookShellCommand(subcommand: string): string {
+  const entrypoint = process.argv[1];
+  return entrypoint === undefined
+    ? `complex-prompt hook ${subcommand}`
+    : `${quoteShell(process.execPath)} ${quoteShell(entrypoint)} hook ${subcommand}`;
 }
 
 function quoteShell(value: string): string {
