@@ -29,6 +29,8 @@ node "$CLI_BRIDGE" hook install
 
 When Codex CLI asks you to review the hook the first time it runs, open `/hooks` and approve it.
 
+The installed hook commands pin the Node.js executable that ran `hook install` (run `nvm use` first so it is the version in `.nvmrc`). If you switch to a different Node.js install, run `hook install` again. To check the Claude desktop app, install with `--claude`, restart the app, and run `/complex-prompt <request>` in a Code session.
+
 ### After changing code
 
 The CLI browser tests run the web bundle copied into the CLI package at `apps/web/dist`. Building only the CLI package may leave the bundled UI out of date, so rebuild the workspace after changing code:

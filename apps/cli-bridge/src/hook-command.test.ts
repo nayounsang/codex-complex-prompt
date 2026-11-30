@@ -165,12 +165,25 @@ describe('hook command serialization', () => {
     expect(hookWindowsCommand('prompt')).toBe('complex-prompt hook prompt');
   });
 
-  it('quotes shell entrypoints containing a single quote', () => {
+  it('pins the Node.js executable and quotes shell paths containing a single quote', () => {
     Reflect.set(process.argv, '1', "cli's entry.js");
-
-    expect(hookPromptCommand()).toBe("'cli'\\''s entry.js' hook prompt");
-    expect(hookStopCommand()).toBe("'cli'\\''s entry.js' hook stop");
-    expect(hookPlannotatorStopCommand()).toBe("'cli'\\''s entry.js' hook plannotator-stop");
+    const originalExecPath = Object.getOwnPropertyDescriptor(process, 'execPath');
+    Object.defineProperty(process, 'execPath', {
+      configurable: true,
+      value: "/opt/node's/bin/node",
+    });
+    try {
+      const node = "'/opt/node'\\''s/bin/node'";
+      expect(hookPromptCommand()).toBe(`${node} 'cli'\\''s entry.js' hook prompt`);
+      expect(hookStopCommand()).toBe(`${node} 'cli'\\''s entry.js' hook stop`);
+      expect(hookPlannotatorStopCommand()).toBe(
+        `${node} 'cli'\\''s entry.js' hook plannotator-stop`,
+      );
+    } finally {
+      if (originalExecPath !== undefined) {
+        Object.defineProperty(process, 'execPath', originalExecPath);
+      }
+    }
   });
 
   it('quotes Windows entrypoints and executables containing double quotes', () => {

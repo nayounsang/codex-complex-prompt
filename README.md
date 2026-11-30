@@ -38,6 +38,10 @@ npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook insta
 
 This adds the `UserPromptSubmit` and `Stop` hooks to `~/.claude/settings.json` (or `$CLAUDE_CONFIG_DIR/settings.json`) and installs the `/complex-prompt` skill in the corresponding `skills` directory. Restart Claude Code, then run `/complex-prompt <request>`. Remove it with `npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook remove --claude`.
 
+The same hooks also run in the Code tab of the Claude desktop app. Restart the app after installing, then run `/complex-prompt <request>` in a Code session.
+
+The installed hooks call the Node.js executable that ran `hook install` by its absolute path, because desktop apps start hooks without your interactive shell `PATH`. Run `hook install` again after you remove that Node.js version or move the package.
+
 ### Use the skill
 
 ```text
