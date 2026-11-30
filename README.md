@@ -1,21 +1,21 @@
-# Codex Complex Prompt
+# Complex Prompt
 
 **English** · [한국어](README.ko.md)
 
-> **For Codex CLI and Claude Code.** This tool is not supported in the Codex app.
+> **Works with Codex CLI and Claude Code.** The Codex app is not supported.
 
-Draft and review complex tasks, research requests, and writing prompts in a browser-based Markdown editor. Revise your request with Codex feedback, then submit the version you reviewed. The editor supports diagrams and images alongside your Markdown.
+Draft and review complex tasks, research requests, and writing prompts in a browser-based Markdown editor. Revise your request with feedback from your agent, then submit the version you reviewed. The editor supports diagrams and images alongside your Markdown.
 
 ## Why use it?
 
-Repeatedly checking results in chat, explaining what is wrong, and asking Codex to restore or revise them can make a conversation difficult to follow. Important details can also get lost along the way.
+Repeatedly checking results in chat, explaining what is wrong, and asking an agent to revise them can make a conversation difficult to follow. Important details can also get lost along the way.
 
-Codex Complex Prompt presents your request as a document that you and Codex can revise. Edit the goals and constraints directly, then review the full document with Codex's feedback included before continuing. This keeps the task context in one place.
+Complex Prompt presents your request as a document that you and your agent can revise. Edit the goals and constraints directly, then review the full document with the agent's feedback included before continuing. This keeps the task context in one place.
 
 ```mermaid
 flowchart LR
     A["Run $complex-prompt in Codex CLI"] --> B[Review and edit the request in your browser]
-    B -->|Send Feedback| C[Codex revises the document]
+    B -->|Send Feedback| C[Your agent revises the document]
     C --> B
     B -->|Submit| D[Run the request]
 ```
@@ -25,7 +25,7 @@ flowchart LR
 ### Install
 
 ```bash
-npx @codex-complex-prompt/cli-bridge hook install
+npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook install
 ```
 
 Restart Codex CLI after installation. If Codex asks you to review the newly registered hook, open `/hooks` in the Codex input and approve it. The installer keeps your existing Codex hooks and registers this one alongside them.
@@ -33,10 +33,10 @@ Restart Codex CLI after installation. If Codex asks you to review the newly regi
 #### Claude Code
 
 ```bash
-npx @codex-complex-prompt/cli-bridge hook install --claude
+npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook install --claude
 ```
 
-This adds the `UserPromptSubmit` and `Stop` hooks to `~/.claude/settings.json` (or `$CLAUDE_CONFIG_DIR/settings.json`) and installs the `/complex-prompt` skill in the corresponding `skills` directory. Restart Claude Code, then run `/complex-prompt <request>`. Remove it with `npx @codex-complex-prompt/cli-bridge hook remove --claude`.
+This adds the `UserPromptSubmit` and `Stop` hooks to `~/.claude/settings.json` (or `$CLAUDE_CONFIG_DIR/settings.json`) and installs the `/complex-prompt` skill in the corresponding `skills` directory. Restart Claude Code, then run `/complex-prompt <request>`. Remove it with `npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook remove --claude`.
 
 ### Use the skill
 
@@ -52,8 +52,8 @@ $complex-prompt Research and implement the payment feature
 
 Read and edit Markdown directly in the browser editor.
 
-- Select **Send Feedback** to ask Codex to revise the document. The editor reopens with the revised version so you can refine it or send more feedback.
-- Select **Submit** to send the reviewed request to Codex CLI for execution.
+- Select **Send Feedback** to ask your agent to revise the document. The editor reopens with the revised version so you can refine it or send more feedback.
+- Select **Submit** to send the reviewed request to the active CLI agent for execution.
 
 Use project templates to start from a familiar structure. You can also draw diagrams or paste images into the document. Attachments are stored in the project's `.complex-prompt/attachments/` directory.
 
@@ -83,13 +83,13 @@ Paste or drop a local MP4, MOV, or WebM file into the editor to attach it and sh
 Preview the changes before installing:
 
 ```bash
-npx @codex-complex-prompt/cli-bridge hook install --dry-run
+npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook install --dry-run
 ```
 
-Remove the Codex Complex Prompt hooks and skills installed by this package. Other users' hooks and settings are left alone.
+Remove the Complex Prompt hooks and skills installed by this package. Other users' hooks and settings are left alone.
 
 ```bash
-npx @codex-complex-prompt/cli-bridge hook remove
+npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook remove
 ```
 
 ## Development and contribution

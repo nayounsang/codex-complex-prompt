@@ -1,21 +1,21 @@
-# Codex Complex Prompt
+# Complex Prompt
 
 [English](README.md) · **한국어**
 
-> **Codex CLI와 Claude Code용 도구입니다.** Codex App에서는 동작을 보장하지 않습니다.
+> **Codex CLI와 Claude Code를 지원합니다.** Codex App은 지원하지 않습니다.
 
-복잡한 작업이나 리서치·문서 작성 요청을 브라우저 에디터에서 작성 및 확인하고, Codex의 피드백을 반영해 검토한 뒤 실행할 수 있습니다. Notion과 비슷한 그림을 그리고 이미지도 함께 보는 마크다운 에디터를 제공합니다.
+복잡한 작업이나 리서치·문서 작성 요청을 브라우저 에디터에서 작성하고, 사용 중인 에이전트의 피드백을 반영해 검토한 뒤 실행할 수 있습니다. 그림과 이미지도 함께 다루는 마크다운 에디터를 제공합니다.
 
 ## 왜 사용하나요?
 
 채팅에서 결과를 확인하고, 잘못된 점을 설명하고, 결과를 복원해 다시 명령하는 일이 반복되면 대화가 길어집니다. 그 사이 AI와 인간이 모두 작업 사항을 잊기도 하고 미처 챙기지 못하는 항목이 생기기도 합니다.
 
-Codex Complex Prompt는 요청을 인간 또는 AI가 편집 가능한 문서로 보여줍니다. 목표와 조건을 직접 고치고, Codex 피드백을 반영한 전체 문서를 다시 확인하면서 작업의 맥락을 유지할 수 있습니다.
+Complex Prompt는 요청을 사람과 에이전트가 함께 다듬을 수 있는 문서로 보여줍니다. 목표와 조건을 직접 고치고, 에이전트의 피드백을 반영한 전체 문서를 다시 확인하면서 작업의 맥락을 유지할 수 있습니다.
 
 ```mermaid
 flowchart LR
     A["Codex CLI에서 $complex-prompt"] --> B[브라우저에서 요청 확인 및 직접 수정]
-    B -->|Send Feedback| C[Codex가 문서에 피드백 반영]
+    B -->|Send Feedback| C[에이전트가 문서에 피드백 반영]
     C --> B
     B -->|Submit| D[요청 실행]
 ```
@@ -25,7 +25,7 @@ flowchart LR
 ### 설치
 
 ```bash
-npx @codex-complex-prompt/cli-bridge hook install
+npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook install
 ```
 
 설치가 끝나면 Codex CLI를 재시작합니다. 처음 등록한 훅을 검토하라는 안내가 나오면 Codex 입력창에서 `/hooks`를 열어 확인하고 승인하세요. 설치기는 기존 Codex 훅을 지우지 않고 새 훅을 함께 등록합니다.
@@ -33,10 +33,10 @@ npx @codex-complex-prompt/cli-bridge hook install
 #### Claude Code
 
 ```bash
-npx @codex-complex-prompt/cli-bridge hook install --claude
+npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook install --claude
 ```
 
-`~/.claude/settings.json`(또는 `$CLAUDE_CONFIG_DIR/settings.json`)에 `UserPromptSubmit`·`Stop` 훅을 추가하고 해당 `skills` 디렉터리에 `/complex-prompt` 스킬을 설치합니다. Claude Code를 재시작한 뒤 `/complex-prompt <요청>`으로 사용합니다. 제거는 `npx @codex-complex-prompt/cli-bridge hook remove --claude`로 합니다.
+`~/.claude/settings.json`(또는 `$CLAUDE_CONFIG_DIR/settings.json`)에 `UserPromptSubmit`·`Stop` 훅을 추가하고 해당 `skills` 디렉터리에 `/complex-prompt` 스킬을 설치합니다. Claude Code를 재시작한 뒤 `/complex-prompt <요청>`으로 사용합니다. 제거는 `npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook remove --claude`로 합니다.
 
 ### 스킬 사용법
 
@@ -52,8 +52,8 @@ $complex-prompt 결제 기능을 조사하고 구현 요청 문서를 작성해�
 
 에디터에서 마크다운을 직접 읽고 수정하세요.
 
-- `Send Feedback`을 보내면 Codex가 피드백을 반영하고, 편집기가 반영한 내용으로 다시 열립니다. 수정 결과를 직접 다듬거나 피드백을 더 보낼 수 있습니다.
-- `Submit`을 누르면 검토를 마치고 문서에 담긴 요청을 Codex CLI에 전달해 수행합니다.
+- `Send Feedback`을 보내면 현재 에이전트가 피드백을 반영하고, 편집기가 수정된 내용으로 다시 열립니다. 결과를 직접 다듬거나 피드백을 더 보낼 수 있습니다.
+- `Submit`을 누르면 검토를 마치고 문서에 담긴 요청을 사용 중인 CLI 에이전트에 전달합니다.
 
 문서 작성처럼 익숙한 편집 경험 안에서 프로젝트별 템플릿을 사용하고, 그림을 그리거나 이미지를 붙여 넣을 수 있습니다.
 첨부 자료는 프로젝트의 `.complex-prompt/attachments/`에 저장됩니다.
@@ -66,7 +66,7 @@ $complex-prompt 결제 기능을 조사하고 구현 요청 문서를 작성해�
 
 기본 템플릿은 다음과 같습니다.
 
-- `CO-STAR`: Codex가 어떤 상황에서 무엇을 어떤 형태로 만들어야 하는지 분명해져, 결과의 방향과 형식을 맞추기위한 명령 형식
+- `CO-STAR`: 에이전트가 어떤 상황에서 무엇을 어떤 형태로 만들어야 하는지 분명히 해 결과의 방향과 형식을 맞추는 요청 형식
 - `RISEN`: 작업 순서와 제한 사항을 미리 드러내고, 단계가 누락되거나 범위를 벗어날 가능성을 낮추는 명령 형식
 - `회의록`: 회의의 맥락을 정리하고, 후속 액션을 AI에게 명령하고자 하는 명령 형식
 - `PRD`: 사용자가 겪는 문제와 기능 목표, 요구사항, 완료 기준을 정의하는 문서 형식
@@ -86,13 +86,13 @@ MP4, MOV, WebM 동영상 파일을 에디터에 붙여넣거나 드롭하면 첨
 설치 전에 변경 내용을 확인하려면 다음 명령을 사용하세요.
 
 ```bash
-npx @codex-complex-prompt/cli-bridge hook install --dry-run
+npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook install --dry-run
 ```
 
-설치한 Codex Complex Prompt 항목을 제거하려면 다음을 실행합니다. 다른 사용자의 훅과 설정은 제거하지 않습니다.
+설치한 Complex Prompt 항목을 제거하려면 다음을 실행합니다. 다른 사용자의 훅과 설정은 제거하지 않습니다.
 
 ```bash
-npx @codex-complex-prompt/cli-bridge hook remove
+npm exec --yes --package=@complex-prompt/cli-bridge -- complex-prompt hook remove
 ```
 
 ## 개발 및 기여

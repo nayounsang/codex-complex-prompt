@@ -5,8 +5,8 @@ export {
   hookWindowsCommand,
 } from './shared/hook-commands.js';
 import { PlannotatorHookPayloadSchema } from './features/setup/hooks/schema.js';
-import { runCodexUserPromptHook } from './features/input/hooks/codex-user-prompt-hook.js';
-import { runCodexStopHook } from './features/feedback/hooks/codex-stop-hook.js';
+import { runUserPromptHook } from './features/input/hooks/user-prompt-hook.js';
+import { runStopHook } from './features/feedback/hooks/stop-hook.js';
 import { selectHookProvider } from './features/providers/provider-registry.js';
 import { runCodexPlannotatorStopHook } from './features/feedback/hooks/codex-plannotator-stop-hook.js';
 
@@ -17,13 +17,13 @@ export async function runHookCommand(rawArgs: readonly string[]): Promise<boolea
   const { provider, rest: args } = selectHookProvider(rawArgs);
   if (args[0] === 'hook' && args[1] === 'prompt' && args.length === 2) {
     const input = await readStdin();
-    const result = await runCodexUserPromptHook(input, { provider });
+    const result = await runUserPromptHook(input, { provider });
     process.stdout.write(`${JSON.stringify(result)}\n`);
     return true;
   }
   if (args[0] === 'hook' && args[1] === 'stop' && args.length === 2) {
     const input = await readStdin();
-    const result = await runCodexStopHook(input, { provider });
+    const result = await runStopHook(input, { provider });
     process.stdout.write(`${JSON.stringify(result)}\n`);
     return true;
   }

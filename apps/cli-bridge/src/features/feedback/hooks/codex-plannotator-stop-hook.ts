@@ -1,6 +1,6 @@
 import { execa } from 'execa';
 
-import { CodexStopHookInputSchema } from '@codex-complex-prompt/protocol';
+import { StopHookInputSchema } from '@complex-prompt/protocol';
 
 import {
   createFeedbackLoopStateStore,
@@ -17,10 +17,10 @@ export async function runCodexPlannotatorStopHook(
   originalCommand: string,
   options: RunCodexPlannotatorStopHookOptions = {},
 ): Promise<{ readonly skipped: boolean; readonly exitCode?: number }> {
-  let parsed: ReturnType<typeof CodexStopHookInputSchema.parse> | undefined;
+  let parsed: ReturnType<typeof StopHookInputSchema.parse> | undefined;
   try {
     const input: unknown = JSON.parse(rawInput);
-    parsed = CodexStopHookInputSchema.parse(input);
+    parsed = StopHookInputSchema.parse(input);
   } catch {
     // Invalid or non-Codex input should retain the behavior of the configured command.
   }

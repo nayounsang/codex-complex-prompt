@@ -7,7 +7,7 @@ import {
   MAX_PROMPT_LENGTH,
   PromptTemplateSchema,
   type PromptTemplate,
-} from '@codex-complex-prompt/protocol';
+} from '@complex-prompt/protocol';
 import { TemplateManagerDialogs, type DraftTemplate } from './TemplateManagerDialogs.js';
 
 interface TemplateManagerProps {

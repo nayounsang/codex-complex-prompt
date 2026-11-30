@@ -4,7 +4,7 @@
 
 - `apps/cli-bridge`: npm CLI, Codex CLI hooks, local bridge server, and setup commands
 - `apps/web`: Markdown editor and AI feedback review UI
-- `packages/protocol`: messages between the CLI and browser, plus Codex hook input schemas
+- `packages/protocol`: messages between the CLI and browser, plus shared agent hook input schemas
 - `packages/server`: loopback HTTP/WebSocket server and session policies
 - `packages/core`: transport-independent draft, submission history, and execution state
 - `e2e`: end-to-end flows between the CLI hook and browser
@@ -83,7 +83,7 @@ pnpm test
 End-to-end tests use the built web UI and a mock Codex process; they do not call a real model. Install Chromium before running them.
 
 ```bash
-pnpm --filter @codex-complex-prompt/e2e exec playwright install chromium
+pnpm --filter @complex-prompt/e2e exec playwright install chromium
 pnpm test:e2e
 ```
 

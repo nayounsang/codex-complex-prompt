@@ -3,7 +3,7 @@ import {
   isFeedbackModelSupported,
   type FeedbackModelCatalogEntry,
   type ServerMessage,
-} from '@codex-complex-prompt/protocol';
+} from '@complex-prompt/protocol';
 import { omitBy } from 'es-toolkit';
 import { type WebSocket } from 'ws';
 

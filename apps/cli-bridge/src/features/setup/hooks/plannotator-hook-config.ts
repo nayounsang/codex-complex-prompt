@@ -1,7 +1,9 @@
 import { containsPlannotator } from './plannotator-command-detection.js';
 import { parseHookGroup } from './hook-config-groups.js';
-import { CodexCommandHookSchema, PlannotatorHookPayloadSchema } from './schema.js';
+import { CommandHookSchema, PlannotatorHookPayloadSchema } from './schema.js';
 import { CODEX_COMPLEX_PROMPT_PLANNOTATOR_WRAPPER_MARKER } from './hook-config-constants.js';
+
+const LEGACY_PLANNOTATOR_WRAPPER_MARKER = 'Codex Complex Prompt conditional Plannotator hook';
 
 /* c8 ignore start -- malformed and third-party hook migration cases are covered by focused tests. */
 export function wrapPlannotatorCommands(
@@ -16,10 +18,10 @@ export function wrapPlannotatorCommands(
   const typedHandlers: unknown[] = handlers;
   let changed = false;
   const nextHandlers = typedHandlers.map((handler) => {
-    const parsedHandler = CodexCommandHookSchema.safeParse(handler);
+    const parsedHandler = CommandHookSchema.safeParse(handler);
     if (!parsedHandler.success || parsedHandler.data.command === undefined) return handler;
     const item = parsedHandler.data as Record<string, unknown>;
-    if (item['statusMessage'] === CODEX_COMPLEX_PROMPT_PLANNOTATOR_WRAPPER_MARKER) {
+    if (isPlannotatorWrapper(item['statusMessage'])) {
       const original =
         getPlannotatorPayload(parsedHandler.data.command) ??
         (typeof item['commandWindows'] === 'string'
@@ -95,13 +97,10 @@ export function restorePlannotatorCommands(group: unknown): unknown {
   const typedHandlers: unknown[] = handlers;
   let changed = false;
   const nextHandlers = typedHandlers.map((handler) => {
-    const parsedHandler = CodexCommandHookSchema.safeParse(handler);
+    const parsedHandler = CommandHookSchema.safeParse(handler);
     if (!parsedHandler.success) return handler;
     const item = parsedHandler.data as Record<string, unknown>;
-    if (
-      item['statusMessage'] !== CODEX_COMPLEX_PROMPT_PLANNOTATOR_WRAPPER_MARKER ||
-      parsedHandler.data.command === undefined
-    )
+    if (!isPlannotatorWrapper(item['statusMessage']) || parsedHandler.data.command === undefined)
       return handler;
     const decoded =
       getPlannotatorPayload(parsedHandler.data.command ?? '') ??
@@ -119,6 +118,13 @@ export function restorePlannotatorCommands(group: unknown): unknown {
     return restored;
   });
   return changed ? { ...record, hooks: nextHandlers } : record;
+}
+
+function isPlannotatorWrapper(statusMessage: unknown): boolean {
+  return (
+    statusMessage === CODEX_COMPLEX_PROMPT_PLANNOTATOR_WRAPPER_MARKER ||
+    statusMessage === LEGACY_PLANNOTATOR_WRAPPER_MARKER
+  );
 }
 
 /* c8 ignore stop */

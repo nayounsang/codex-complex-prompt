@@ -5,7 +5,7 @@ import type {
   FeedbackSubagentSettings,
   PromptSubmitMode,
   ServerMessage,
-} from '@codex-complex-prompt/protocol';
+} from '@complex-prompt/protocol';
 
 import { getInitialConnection } from './bridge-url.js';
 import type {

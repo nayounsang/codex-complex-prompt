@@ -6,7 +6,7 @@ import {
   countPromptCharacters,
   MAX_PROMPT_LENGTH,
   truncatePromptCharacters,
-} from '@codex-complex-prompt/protocol';
+} from '@complex-prompt/protocol';
 
 export async function resolveInitialMarkdown(
   input: string,

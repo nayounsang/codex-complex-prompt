@@ -3,7 +3,7 @@ import type {
   PromptTemplate,
   FeedbackModelCatalogEntry,
   FeedbackSubagentContext,
-} from '@codex-complex-prompt/protocol';
+} from '@complex-prompt/protocol';
 
 import type { SessionStoreOptions } from '../features/session/session.store.js';
 

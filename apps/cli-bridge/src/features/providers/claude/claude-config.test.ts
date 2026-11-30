@@ -11,7 +11,7 @@ import {
   installClaudeIntegration,
   removeClaudeIntegration,
 } from './claude-config.js';
-import { CODEX_HOOK_TIMEOUT_SECONDS } from '../../../shared/hook-timeouts.js';
+import { HOOK_TIMEOUT_SECONDS } from '../../../shared/hook-timeouts.js';
 
 const directories: string[] = [];
 
@@ -54,7 +54,7 @@ describe('Claude Code 통합 설정', () => {
     ]);
     expect(written.hooks['UserPromptSubmit']?.[0]?.hooks[0]).toMatchObject({
       command: 'complex-prompt hook prompt --claude',
-      timeout: CODEX_HOOK_TIMEOUT_SECONDS,
+      timeout: HOOK_TIMEOUT_SECONDS,
       statusMessage: 'Complex Prompt command editor',
     });
     expect(await readFile(skillPath, 'utf8')).toBe(CLAUDE_COMPLEX_SKILL_CONTENT);

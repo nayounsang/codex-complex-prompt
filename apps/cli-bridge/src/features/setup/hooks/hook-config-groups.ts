@@ -1,8 +1,8 @@
 import {
-  CodexCommandHookSchema,
-  CodexHookGroupSchema,
-  CodexHookGroupListSchema,
-  CodexHookGroupsSchema,
+  CommandHookSchema,
+  HookGroupSchema,
+  HookGroupListSchema,
+  HookGroupsSchema,
 } from './schema.js';
 import {
   CODEX_COMPLEX_PROMPT_HOOK_MARKER,
@@ -14,15 +14,15 @@ import {
 export function getHooks(config: Record<string, unknown>): Record<string, unknown> {
   const value = config['hooks'];
   if (value === undefined) return {};
-  const result = CodexHookGroupsSchema.safeParse(value);
+  const result = HookGroupsSchema.safeParse(value);
   if (!result.success) {
-    throw new Error('Codex hooks configuration must contain an object under "hooks".');
+    throw new Error('Agent hooks configuration must contain an object under "hooks".');
   }
   return { ...result.data };
 }
 
 export function parseHookGroupList(value: unknown): unknown[] {
-  const result = CodexHookGroupListSchema.safeParse(value);
+  const result = HookGroupListSchema.safeParse(value);
   return result.success ? [...result.data] : [];
 }
 
@@ -36,10 +36,11 @@ export function containsOwnCommand(
   const handlers = parsedGroup.handlers;
   if (handlers === undefined) return false;
   return handlers.some((handler) => {
-    const parsedHandler = CodexCommandHookSchema.safeParse(handler);
+    const parsedHandler = CommandHookSchema.safeParse(handler);
     return (
       parsedHandler.success &&
-      (parsedHandler.data.command === command || parsedHandler.data.statusMessage === marker)
+      (parsedHandler.data.command === command ||
+        isOwnStatusMessage(parsedHandler.data.statusMessage, marker))
     );
   });
 }
@@ -54,10 +55,11 @@ export function removeOwnCommands(
   const { record, handlers } = parsedGroup;
   if (handlers === undefined) return record;
   const remaining = handlers.filter((handler) => {
-    const parsedHandler = CodexCommandHookSchema.safeParse(handler);
+    const parsedHandler = CommandHookSchema.safeParse(handler);
     return !(
       parsedHandler.success &&
-      (parsedHandler.data.command === command || parsedHandler.data.statusMessage === marker)
+      (parsedHandler.data.command === command ||
+        isOwnStatusMessage(parsedHandler.data.statusMessage, marker))
     );
   });
   return remaining.length === 0 ? undefined : { ...record, hooks: remaining };
@@ -65,7 +67,7 @@ export function removeOwnCommands(
 
 export function removeLegacyStopHooks(hooks: Record<string, unknown>): void {
   const stopHooks = hooks['Stop'];
-  const parsedStopHooks = CodexHookGroupListSchema.safeParse(stopHooks);
+  const parsedStopHooks = HookGroupListSchema.safeParse(stopHooks);
   if (!parsedStopHooks.success) return;
   hooks['Stop'] = parsedStopHooks.data
     .map((group: unknown) => removeHandlers(group, isLegacyStopHook))
@@ -87,9 +89,9 @@ export function removeHandlers(
 export function parseHookGroup(
   group: unknown,
 ): { readonly record: Record<string, unknown>; readonly handlers?: unknown[] } | undefined {
-  const result = CodexHookGroupSchema.safeParse(group);
+  const result = HookGroupSchema.safeParse(group);
   if (!result.success) return undefined;
-  const hooks = CodexHookGroupListSchema.safeParse(result.data['hooks']);
+  const hooks = HookGroupListSchema.safeParse(result.data['hooks']);
   return {
     record: result.data,
     ...(hooks.success ? { handlers: hooks.data } : {}),
@@ -97,14 +99,25 @@ export function parseHookGroup(
 }
 
 export function isLegacyStopHook(handler: unknown): boolean {
-  const result = CodexCommandHookSchema.safeParse(handler);
+  const result = CommandHookSchema.safeParse(handler);
   if (!result.success) return false;
-  if (result.data.statusMessage === CODEX_COMPLEX_PROMPT_LEGACY_STOP_HOOK_MARKER) return true;
+  if (
+    result.data.statusMessage === CODEX_COMPLEX_PROMPT_LEGACY_STOP_HOOK_MARKER ||
+    result.data.statusMessage === 'Codex Complex Prompt browser review'
+  )
+    return true;
   const command = result.data.command;
   return (
     typeof command === 'string' &&
     command.includes('complex-prompt') &&
     command.endsWith(LEGACY_STOP_HOOK_COMMAND_SUFFIX)
+  );
+}
+
+function isOwnStatusMessage(statusMessage: unknown, marker: string): boolean {
+  return (
+    statusMessage === marker ||
+    statusMessage === marker.replace('Complex Prompt', 'Codex Complex Prompt')
   );
 }
 

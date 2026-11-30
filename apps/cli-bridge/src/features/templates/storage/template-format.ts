@@ -1,4 +1,4 @@
-import { PromptTemplateSchema, type PromptTemplate } from '@codex-complex-prompt/protocol';
+import { PromptTemplateSchema, type PromptTemplate } from '@complex-prompt/protocol';
 import { TemplateFrontmatterValueSchema } from './schema.js';
 
 export const templateDefinitions = [

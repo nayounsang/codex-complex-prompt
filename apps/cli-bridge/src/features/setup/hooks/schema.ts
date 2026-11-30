@@ -1,14 +1,14 @@
 import { z } from 'zod';
 
-export const CodexJsonRecordSchema = z.record(z.string(), z.unknown());
+export const JsonRecordSchema = z.record(z.string(), z.unknown());
 
-export const CodexHooksFileSchema = CodexJsonRecordSchema;
-export const CodexHookGroupsSchema = CodexJsonRecordSchema;
+export const HooksFileSchema = JsonRecordSchema;
+export const HookGroupsSchema = JsonRecordSchema;
 
-export const CodexHookGroupSchema = CodexJsonRecordSchema;
-export const CodexHookGroupListSchema = z.array(z.unknown());
+export const HookGroupSchema = JsonRecordSchema;
+export const HookGroupListSchema = z.array(z.unknown());
 
-export const CodexCommandHookSchema = z
+export const CommandHookSchema = z
   .object({
     type: z.literal('command'),
     command: z.string().optional(),
@@ -25,6 +25,6 @@ export const PlannotatorHookPayloadSchema = z
   })
   .passthrough();
 
-export type CodexJsonRecord = z.infer<typeof CodexJsonRecordSchema>;
-export type CodexCommandHook = z.infer<typeof CodexCommandHookSchema>;
+export type JsonRecord = z.infer<typeof JsonRecordSchema>;
+export type CommandHook = z.infer<typeof CommandHookSchema>;
 export type PlannotatorHookPayload = z.infer<typeof PlannotatorHookPayloadSchema>;

@@ -2,10 +2,12 @@ import { mkdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 
 import { defaultCodexHome } from '../../../shared/codex-home.js';
+import { COMPLEX_PROMPT_NAME } from './prompt-name.js';
 
-export const CODEX_COMPLEX_PROMPT_NAME = 'complex-prompt';
-export const CODEX_COMPLEX_PROMPT_FILE_MARKER = '<!-- codex-complex-prompt:managed -->';
-export const CODEX_COMPLEX_SKILL_FILE_MARKER = '<!-- codex-complex-prompt:skill-managed -->';
+export const CODEX_COMPLEX_PROMPT_FILE_MARKER = '<!-- complex-prompt:managed -->';
+export const CODEX_COMPLEX_SKILL_FILE_MARKER = '<!-- complex-prompt:skill-managed -->';
+const LEGACY_CODEX_COMPLEX_PROMPT_FILE_MARKER = '<!-- codex-complex-prompt:managed -->';
+const LEGACY_CODEX_COMPLEX_SKILL_FILE_MARKER = '<!-- codex-complex-prompt:skill-managed -->';
 
 export const CODEX_COMPLEX_PROMPT_CONTENT = `---
 description: Open a browser command editor and send a complex command to Codex.
@@ -24,7 +26,7 @@ command as written without reopening the browser editor.
 `;
 
 export const CODEX_COMPLEX_SKILL_CONTENT = `---
-name: ${CODEX_COMPLEX_PROMPT_NAME}
+name: ${COMPLEX_PROMPT_NAME}
 description: Open the browser command editor for complex requests and send one command to Codex.
 ---
 
@@ -116,19 +118,25 @@ export async function removeCodexSkill(
 }
 
 export function defaultCodexPromptPath(): string {
-  return join(defaultCodexHome(), 'prompts', `${CODEX_COMPLEX_PROMPT_NAME}.md`);
+  return join(defaultCodexHome(), 'prompts', `${COMPLEX_PROMPT_NAME}.md`);
 }
 
 export function defaultCodexSkillPath(): string {
-  return join(defaultCodexHome(), 'skills', CODEX_COMPLEX_PROMPT_NAME, 'SKILL.md');
+  return join(defaultCodexHome(), 'skills', COMPLEX_PROMPT_NAME, 'SKILL.md');
 }
 
 function isOwnedPrompt(content: string): boolean {
-  return content.includes(CODEX_COMPLEX_PROMPT_FILE_MARKER);
+  return (
+    content.includes(CODEX_COMPLEX_PROMPT_FILE_MARKER) ||
+    content.includes(LEGACY_CODEX_COMPLEX_PROMPT_FILE_MARKER)
+  );
 }
 
 function isOwnedSkill(content: string): boolean {
-  return content.includes(CODEX_COMPLEX_SKILL_FILE_MARKER);
+  return (
+    content.includes(CODEX_COMPLEX_SKILL_FILE_MARKER) ||
+    content.includes(LEGACY_CODEX_COMPLEX_SKILL_FILE_MARKER)
+  );
 }
 
 async function readOptionalFile(path: string): Promise<string | undefined> {

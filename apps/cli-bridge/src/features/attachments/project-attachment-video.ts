@@ -1,6 +1,6 @@
 import { open } from 'node:fs/promises';
 import { join } from 'node:path';
-import { MAX_ATTACHMENT_VIDEO_BYTES } from '@codex-complex-prompt/protocol';
+import { MAX_ATTACHMENT_VIDEO_BYTES } from '@complex-prompt/protocol';
 import mime from 'mime';
 import {
   getEbmlHeaderLength,

@@ -4,7 +4,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { runCodexStopHook } from './codex-stop-hook.js';
+import { runStopHook } from './stop-hook.js';
 import { createFeedbackLoopStateStore } from '../state/feedback-loop-state.js';
 
 const sockets: WebSocket[] = [];
@@ -19,9 +19,9 @@ afterEach(async () => {
   );
 });
 
-describe('Codex Stop hook feedback editor', () => {
+describe('Stop hook feedback editor', () => {
   it('빈 stdin을 받으면 Codex를 계속 진행하고 진단 메시지를 반환한다', async () => {
-    const result = await runCodexStopHook('');
+    const result = await runStopHook('');
 
     expect(result).toMatchObject({ continue: true });
     if (!('systemMessage' in result)) throw new Error('Expected a diagnostic message.');
@@ -29,7 +29,7 @@ describe('Codex Stop hook feedback editor', () => {
   });
 
   it('잘못된 JSON을 받으면 Codex를 계속 진행하고 진단 메시지를 반환한다', async () => {
-    const result = await runCodexStopHook('{invalid');
+    const result = await runStopHook('{invalid');
 
     expect(result).toMatchObject({ continue: true });
     if (!('systemMessage' in result)) throw new Error('Expected a diagnostic message.');
@@ -38,7 +38,7 @@ describe('Codex Stop hook feedback editor', () => {
 
   it('Stop 이벤트 계약에 맞지 않는 JSON을 받으면 편집기를 열지 않는다', async () => {
     let browserOpened = false;
-    const result = await runCodexStopHook('{}', {
+    const result = await runStopHook('{}', {
       bridgeOptions: {
         openBrowser: () => {
           browserOpened = true;
@@ -55,7 +55,7 @@ describe('Codex Stop hook feedback editor', () => {
     const directory = await createDirectory();
     const stateStore = createFeedbackLoopStateStore(directory);
     let browserOpened = false;
-    const result = await runCodexStopHook(
+    const result = await runStopHook(
       JSON.stringify({
         hook_event_name: 'Stop',
         session_id: 'inactive-session',
@@ -77,7 +77,7 @@ describe('Codex Stop hook feedback editor', () => {
   });
 
   it('세션 ID가 없으면 기본 상태 저장소에서 비활성으로 처리한다', async () => {
-    const result = await runCodexStopHook(
+    const result = await runStopHook(
       JSON.stringify({ hook_event_name: 'Stop', last_assistant_message: '# Response' }),
     );
 
@@ -90,7 +90,7 @@ describe('Codex Stop hook feedback editor', () => {
     const sessionId = 'empty-response-session';
     await stateStore.activate(sessionId);
 
-    const result = await runCodexStopHook(
+    const result = await runStopHook(
       JSON.stringify({
         hook_event_name: 'Stop',
         session_id: sessionId,
@@ -112,7 +112,7 @@ describe('Codex Stop hook feedback editor', () => {
     const sessionId = 'browser-error-session';
     await stateStore.activate(sessionId);
 
-    const result = await runCodexStopHook(
+    const result = await runStopHook(
       JSON.stringify({
         hook_event_name: 'Stop',
         session_id: sessionId,
@@ -137,7 +137,7 @@ describe('Codex Stop hook feedback editor', () => {
     const sessionId = 'feedback-continuation-session';
     await stateStore.activate(sessionId);
     let browserUrl: string | undefined;
-    const resultPromise = runCodexStopHook(
+    const resultPromise = runStopHook(
       JSON.stringify({
         hook_event_name: 'Stop',
         session_id: sessionId,
@@ -182,7 +182,7 @@ describe('Codex Stop hook feedback editor', () => {
     const sessionId = 'timeout-session';
     await stateStore.activate(sessionId);
 
-    const result = await runCodexStopHook(
+    const result = await runStopHook(
       JSON.stringify({
         hook_event_name: 'Stop',
         session_id: sessionId,
@@ -210,7 +210,7 @@ describe('Codex Stop hook feedback editor', () => {
     expect(await stateStore.isActive(sessionId)).toBe(true);
     const markdown = '# Revised document\n\nUpdated paragraph.';
     let browserUrl: string | undefined;
-    const resultPromise = runCodexStopHook(
+    const resultPromise = runStopHook(
       JSON.stringify({
         hook_event_name: 'Stop',
         session_id: sessionId,
@@ -256,7 +256,7 @@ describe('Codex Stop hook feedback editor', () => {
     await stateStore.activate(sessionId);
     expect(await stateStore.isActive(sessionId)).toBe(true);
     let browserUrl: string | undefined;
-    const resultPromise = runCodexStopHook(
+    const resultPromise = runStopHook(
       JSON.stringify({
         hook_event_name: 'Stop',
         session_id: sessionId,
@@ -303,7 +303,7 @@ describe('Codex Stop hook feedback editor', () => {
     const finalMarkdown = '# Final edited document';
     await stateStore.activate(sessionId);
     let browserUrl: string | undefined;
-    const resultPromise = runCodexStopHook(
+    const resultPromise = runStopHook(
       JSON.stringify({
         hook_event_name: 'Stop',
         session_id: sessionId,
@@ -349,7 +349,7 @@ describe('Codex Stop hook feedback editor', () => {
     const sessionId = 'empty-finish-session';
     await stateStore.activate(sessionId);
     let browserUrl: string | undefined;
-    const resultPromise = runCodexStopHook(
+    const resultPromise = runStopHook(
       JSON.stringify({
         hook_event_name: 'Stop',
         session_id: sessionId,
@@ -388,7 +388,7 @@ describe('Codex Stop hook feedback editor', () => {
 });
 
 async function createDirectory(): Promise<string> {
-  const directory = await mkdtemp(join(tmpdir(), 'codex-stop-hook-'));
+  const directory = await mkdtemp(join(tmpdir(), 'stop-hook-'));
   temporaryDirectories.push(directory);
   return directory;
 }

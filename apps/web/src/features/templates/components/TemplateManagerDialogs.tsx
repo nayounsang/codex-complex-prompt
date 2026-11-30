@@ -2,7 +2,7 @@ import type { Dispatch, SetStateAction } from 'react';
 import { AlertDialog } from '@base-ui/react/alert-dialog';
 import { Button } from '@base-ui/react/button';
 import { Dialog } from '@base-ui/react/dialog';
-import { MAX_PROMPT_LENGTH, type PromptTemplate } from '@codex-complex-prompt/protocol';
+import { MAX_PROMPT_LENGTH, type PromptTemplate } from '@complex-prompt/protocol';
 
 export interface DraftTemplate {
   readonly id: string;

@@ -31,7 +31,7 @@ describe('정적 경로 해석', () => {
 
 describe('공개 정적 파일 HTTP 계약', () => {
   it('정적 디렉터리의 색인 문서를 제공한다', async () => {
-    const staticDir = await mkdtemp(join(tmpdir(), 'codex-complex-prompt-'));
+    const staticDir = await mkdtemp(join(tmpdir(), 'complex-prompt-'));
     await writeFile(join(staticDir, 'index.html'), '<h1>bridge</h1>');
     const server = await startStaticTestServer(`${staticDir}/`);
 
@@ -46,7 +46,7 @@ describe('공개 정적 파일 HTTP 계약', () => {
   });
 
   it('정적 파일 확장자에 맞는 MIME 형식을 제공한다', async () => {
-    const staticDir = await mkdtemp(join(tmpdir(), 'codex-complex-prompt-mime-'));
+    const staticDir = await mkdtemp(join(tmpdir(), 'complex-prompt-mime-'));
     const fixtures = [
       ['style.css', 'text/css; charset=utf-8'],
       ['index.html', 'text/html; charset=utf-8'],
@@ -76,8 +76,8 @@ describe('공개 정적 파일 HTTP 계약', () => {
   });
 
   it('정적 디렉터리 안의 심볼릭 링크로 외부 파일을 제공하지 않는다', async () => {
-    const staticDir = await mkdtemp(join(tmpdir(), 'codex-complex-prompt-static-'));
-    const outsideDir = await mkdtemp(join(tmpdir(), 'codex-complex-prompt-outside-'));
+    const staticDir = await mkdtemp(join(tmpdir(), 'complex-prompt-static-'));
+    const outsideDir = await mkdtemp(join(tmpdir(), 'complex-prompt-outside-'));
     await writeFile(join(outsideDir, 'secret.txt'), 'private content');
     await symlink(join(outsideDir, 'secret.txt'), join(staticDir, 'secret.txt'));
     const server = await startStaticTestServer(staticDir);
@@ -96,7 +96,7 @@ describe('공개 정적 파일 HTTP 계약', () => {
   });
 
   it('일반 파일이 아닌 정적 경로를 제공하지 않는다', async () => {
-    const staticDir = await mkdtemp(join(tmpdir(), 'codex-complex-prompt-directory-'));
+    const staticDir = await mkdtemp(join(tmpdir(), 'complex-prompt-directory-'));
     await mkdir(join(staticDir, 'assets'));
     const server = await startStaticTestServer(staticDir);
 
@@ -118,14 +118,14 @@ describe('공개 정적 파일 HTTP 계약', () => {
 
       expect(response.status).toBe(200);
       expect(response.headers.get('content-type')).toBe('text/plain; charset=utf-8');
-      expect(await response.text()).toBe('Codex Complex Prompt bridge is running.');
+      expect(await response.text()).toBe('Complex Prompt bridge is running.');
     } finally {
       await server.close();
     }
   });
 
   it('정적 디렉터리에 없는 문서 요청에 404를 반환한다', async () => {
-    const staticDir = await mkdtemp(join(tmpdir(), 'codex-complex-prompt-'));
+    const staticDir = await mkdtemp(join(tmpdir(), 'complex-prompt-'));
     const server = await startStaticTestServer(staticDir);
 
     try {
@@ -139,7 +139,7 @@ describe('공개 정적 파일 HTTP 계약', () => {
   });
 
   it('클라이언트 연결이 끝나면 정적 파일 스트림을 중단한다', async () => {
-    const staticDir = await mkdtemp(join(tmpdir(), 'codex-complex-prompt-stream-'));
+    const staticDir = await mkdtemp(join(tmpdir(), 'complex-prompt-stream-'));
     const filePath = join(staticDir, 'large.bin');
     await writeFile(filePath, 'x');
     await truncate(filePath, 32 * 1024 * 1024);

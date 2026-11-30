@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { resolveInitialMarkdown } from './codex-prompt-input.js';
+import { resolveInitialMarkdown } from './prompt-input.js';
 
 const temporaryDirectories: string[] = [];
 
@@ -127,7 +127,7 @@ describe('복합 명령 초기 Markdown 입력 resolver', () => {
 });
 
 async function createTemporaryDirectory(): Promise<string> {
-  const directory = await mkdtemp(join(tmpdir(), 'codex-complex-prompt-input-'));
+  const directory = await mkdtemp(join(tmpdir(), 'complex-prompt-input-'));
   temporaryDirectories.push(directory);
   return directory;
 }

@@ -972,7 +972,7 @@ describe('App integration', () => {
           type: 'prompt.result',
           submissionId: '00000000-0000-4000-8000-000000000004',
           status: 'accepted',
-          prompt: '# Updated by Codex',
+          prompt: '# Updated by agent',
         }),
       );
     });
@@ -990,7 +990,7 @@ describe('App integration', () => {
     expect(closeSpy).toHaveBeenCalledOnce();
   });
 
-  it('feedback loop에서 Send Feedback을 누르면 피드백과 전체 Markdown을 Codex에 보낸다', async () => {
+  it('feedback loop에서 Send Feedback을 누르면 피드백과 전체 Markdown을 현재 에이전트에 보낸다', async () => {
     const socket = renderWithSession('http://127.0.0.1:4321', '# Revised draft', true);
     await editMarkdown('# Final draft');
     fireEvent.click(screen.getByRole('tab', { name: 'AI Feedback Mode' }));

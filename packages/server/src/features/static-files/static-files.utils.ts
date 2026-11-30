@@ -37,7 +37,7 @@ export async function serveStatic(
 ): Promise<void> {
   if (staticDir === undefined) {
     response.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' });
-    response.end('Codex Complex Prompt bridge is running.');
+    response.end('Complex Prompt bridge is running.');
     return;
   }
   const requestPath = new URL(request.url ?? '/', 'http://localhost').pathname;

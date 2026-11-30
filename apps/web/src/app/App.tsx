@@ -17,8 +17,10 @@ import {
 } from './model/feedback-model-options.js';
 import './styles.css';
 
-const SUBAGENT_SETTING_KEY = 'codex-complex-prompt:send-feedback-to-subagent';
-const FEEDBACK_MODEL_SETTING_KEY = 'codex-complex-prompt:feedback-model';
+const SUBAGENT_SETTING_KEY = 'complex-prompt:send-feedback-to-subagent';
+const FEEDBACK_MODEL_SETTING_KEY = 'complex-prompt:feedback-model';
+const LEGACY_SUBAGENT_SETTING_KEY = 'codex-complex-prompt:send-feedback-to-subagent';
+const LEGACY_FEEDBACK_MODEL_SETTING_KEY = 'codex-complex-prompt:feedback-model';
 
 export function App(): React.JSX.Element {
   const { submit, requestTemplateChange, ...bridgeSessionState } = useBridgeSessionController();
@@ -130,17 +132,27 @@ function AppContent({ submit, requestTemplateChange }: AppContentProps): React.J
 }
 
 function readFeedbackModelSetting(): string | null {
-  try {
-    return window.sessionStorage.getItem(FEEDBACK_MODEL_SETTING_KEY);
-  } catch {
-    return null;
-  }
+  return readSessionSetting(FEEDBACK_MODEL_SETTING_KEY, LEGACY_FEEDBACK_MODEL_SETTING_KEY);
 }
 
 function readSubagentSetting(): boolean {
+  return readSessionSetting(SUBAGENT_SETTING_KEY, LEGACY_SUBAGENT_SETTING_KEY) === 'true';
+}
+
+function readSessionSetting(key: string, legacyKey: string): string | null {
   try {
-    return window.sessionStorage.getItem(SUBAGENT_SETTING_KEY) === 'true';
+    const value = window.sessionStorage.getItem(key);
+    if (value !== null) return value;
+    const legacyValue = window.sessionStorage.getItem(legacyKey);
+    if (legacyValue === null) return null;
+    try {
+      window.sessionStorage.setItem(key, legacyValue);
+      window.sessionStorage.removeItem(legacyKey);
+    } catch {
+      // Keep using the existing value if the one-time migration cannot write to storage.
+    }
+    return legacyValue;
   } catch {
-    return false;
+    return null;
   }
 }

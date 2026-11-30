@@ -3,14 +3,14 @@ import { Pencil, Trash2 } from 'lucide-react';
 
 import type { MediaEmbedTarget } from '../../../shared/markdown/media-embeds.js';
 import { MediaEmbedPreview } from './MediaEmbedPreview.js';
-import type { MermaidDiagramDialogProps } from '@codex-complex-prompt/milkdown-plugins/mermaid/ui';
-import { MermaidPreviewErrorBoundary } from '@codex-complex-prompt/milkdown-plugins/mermaid/core';
-import type { MermaidDiagramTarget } from '@codex-complex-prompt/milkdown-plugins/mermaid/core';
+import type { MermaidDiagramDialogProps } from '@complex-prompt/milkdown-plugins/mermaid/ui';
+import { MermaidPreviewErrorBoundary } from '@complex-prompt/milkdown-plugins/mermaid/core';
+import type { MermaidDiagramTarget } from '@complex-prompt/milkdown-plugins/mermaid/core';
 import type { DrawingEditTarget } from './markdown-editor-dom.js';
 
 const MermaidDiagramCard = lazy(async () => {
   const [module] = await Promise.all([
-    import('@codex-complex-prompt/milkdown-plugins/mermaid/ui'),
+    import('@complex-prompt/milkdown-plugins/mermaid/ui'),
     import('@mermaid-editor-sdk/ui/style.css'),
   ]);
   return { default: module.MermaidDiagramCard };
@@ -18,7 +18,7 @@ const MermaidDiagramCard = lazy(async () => {
 
 const MermaidDiagramDialog = lazy(async () => {
   const [{ MermaidDiagramDialog }, { MermaidDiagramEditor }] = await Promise.all([
-    import('@codex-complex-prompt/milkdown-plugins/mermaid/ui'),
+    import('@complex-prompt/milkdown-plugins/mermaid/ui'),
     import('./MermaidDiagramEditor.js'),
   ]);
   return {

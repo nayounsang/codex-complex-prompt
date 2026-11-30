@@ -291,7 +291,7 @@ describe('공개 서버 세션 WebSocket 계약', () => {
     try {
       const response = await fetch(server.url);
       expect(response.status).toBe(200);
-      expect(await response.text()).toBe('Codex Complex Prompt bridge is running.');
+      expect(await response.text()).toBe('Complex Prompt bridge is running.');
 
       const { ready } = await authenticate(server, session.token);
       expect(ready).toMatchObject({ type: 'session.ready', sessionId: session.id });

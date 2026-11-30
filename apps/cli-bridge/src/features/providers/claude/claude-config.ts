@@ -2,7 +2,7 @@ import { mkdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 
-import { CODEX_HOOK_TIMEOUT_SECONDS } from '../../../shared/hook-timeouts.js';
+import { HOOK_TIMEOUT_SECONDS } from '../../../shared/hook-timeouts.js';
 import {
   CLAUDE_COMPLEX_PROMPT_HOOK_MARKER,
   CLAUDE_COMPLEX_PROMPT_STOP_HOOK_MARKER,
@@ -13,14 +13,15 @@ import {
   parseHookGroupList,
   removeOwnCommands,
 } from '../../setup/hooks/hook-config-groups.js';
-import { CodexHooksFileSchema } from '../../setup/hooks/schema.js';
-import { CODEX_COMPLEX_PROMPT_NAME } from '../../setup/prompts/codex-prompt-config.js';
+import { HooksFileSchema } from '../../setup/hooks/schema.js';
+import { COMPLEX_PROMPT_NAME } from '../../setup/prompts/prompt-name.js';
 
-export const CLAUDE_COMPLEX_SKILL_FILE_MARKER =
+export const CLAUDE_COMPLEX_SKILL_FILE_MARKER = '<!-- complex-prompt:claude-skill-managed -->';
+const LEGACY_CLAUDE_COMPLEX_SKILL_FILE_MARKER =
   '<!-- codex-complex-prompt:claude-skill-managed -->';
 
 export const CLAUDE_COMPLEX_SKILL_CONTENT = `---
-name: ${CODEX_COMPLEX_PROMPT_NAME}
+name: ${COMPLEX_PROMPT_NAME}
 description: Open the browser command editor for complex requests and send one command to Claude Code.
 disable-model-invocation: true
 ---
@@ -62,7 +63,7 @@ export function defaultClaudeSettingsPath(): string {
 }
 
 export function defaultClaudeSkillPath(): string {
-  return join(defaultClaudeConfigDir(), 'skills', CODEX_COMPLEX_PROMPT_NAME, 'SKILL.md');
+  return join(defaultClaudeConfigDir(), 'skills', COMPLEX_PROMPT_NAME, 'SKILL.md');
 }
 
 /** Installs the UserPromptSubmit and Stop hooks plus the `/complex-prompt` skill for Claude Code. */
@@ -75,7 +76,7 @@ export async function installClaudeIntegration(
   const stopCommand = options.stopCommand ?? 'complex-prompt hook stop --claude';
 
   const currentSkill = await readOptionalFile(skillPath);
-  if (currentSkill !== undefined && !currentSkill.includes(CLAUDE_COMPLEX_SKILL_FILE_MARKER)) {
+  if (currentSkill !== undefined && !isOwnedClaudeSkill(currentSkill)) {
     throw new Error(`Claude skill file already exists and is not package-owned: ${skillPath}`);
   }
 
@@ -133,8 +134,7 @@ export async function removeClaudeIntegration(
   const hooksChanged = JSON.stringify(settings) !== JSON.stringify(nextSettings);
 
   const currentSkill = await readOptionalFile(skillPath);
-  const skillChanged =
-    currentSkill !== undefined && currentSkill.includes(CLAUDE_COMPLEX_SKILL_FILE_MARKER);
+  const skillChanged = currentSkill !== undefined && isOwnedClaudeSkill(currentSkill);
 
   if (options.dryRun !== true) {
     if (hooksChanged) await writeJson(settingsPath, nextSettings);
@@ -163,7 +163,7 @@ function upsertHook(value: unknown, command: string, marker: string): unknown[] 
       {
         type: 'command',
         command,
-        timeout: CODEX_HOOK_TIMEOUT_SECONDS,
+        timeout: HOOK_TIMEOUT_SECONDS,
         statusMessage: marker,
       },
     ],
@@ -186,7 +186,7 @@ async function readSettings(settingsPath: string): Promise<Record<string, unknow
   } catch {
     throw new Error(`Claude settings file is not valid JSON: ${settingsPath}`);
   }
-  const result = CodexHooksFileSchema.safeParse(parsed);
+  const result = HooksFileSchema.safeParse(parsed);
   if (!result.success) {
     throw new Error(`Claude settings file must contain a JSON object: ${settingsPath}`);
   }
@@ -205,4 +205,11 @@ async function readOptionalFile(path: string): Promise<string | undefined> {
     if (error instanceof Error && 'code' in error && error.code === 'ENOENT') return undefined;
     throw error;
   }
+}
+
+function isOwnedClaudeSkill(content: string): boolean {
+  return (
+    content.includes(CLAUDE_COMPLEX_SKILL_FILE_MARKER) ||
+    content.includes(LEGACY_CLAUDE_COMPLEX_SKILL_FILE_MARKER)
+  );
 }

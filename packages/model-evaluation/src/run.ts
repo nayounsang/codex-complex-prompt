@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { FEEDBACK_EDIT_INSTRUCTION, serializeFeedback } from '@codex-complex-prompt/core/feedback';
+import { FEEDBACK_EDIT_INSTRUCTION, serializeFeedback } from '@complex-prompt/core/feedback';
 
 import { isolateSelections } from './isolate-selections.js';
 import { validateEvaluationCase } from './validate-case.js';

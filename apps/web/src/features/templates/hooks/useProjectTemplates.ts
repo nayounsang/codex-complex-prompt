@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 
-import type { PromptTemplate } from '@codex-complex-prompt/protocol';
+import type { PromptTemplate } from '@complex-prompt/protocol';
 
 import type {
   TemplateChangeRequest,

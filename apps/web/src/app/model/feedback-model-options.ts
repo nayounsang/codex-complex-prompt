@@ -1,4 +1,4 @@
-import type { FeedbackModel, FeedbackModelCatalogEntry } from '@codex-complex-prompt/protocol';
+import type { FeedbackModel, FeedbackModelCatalogEntry } from '@complex-prompt/protocol';
 
 export interface FeedbackModelOption {
   readonly value: string;

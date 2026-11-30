@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { PromptTemplate } from '@codex-complex-prompt/protocol';
+import type { PromptTemplate } from '@complex-prompt/protocol';
 
 import { TemplateManager } from './TemplateManager.js';
 

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const CodexUserPromptSubmitInputSchema = z
+export const UserPromptSubmitInputSchema = z
   .object({
     hook_event_name: z.literal('UserPromptSubmit').optional(),
     session_id: z.string().optional(),
@@ -10,7 +10,7 @@ export const CodexUserPromptSubmitInputSchema = z
   })
   .passthrough();
 
-export const CodexStopHookInputSchema = z
+export const StopHookInputSchema = z
   .object({
     hook_event_name: z.literal('Stop'),
     session_id: z.string().optional(),
@@ -20,5 +20,5 @@ export const CodexStopHookInputSchema = z
   })
   .passthrough();
 
-export type CodexUserPromptSubmitInput = z.infer<typeof CodexUserPromptSubmitInputSchema>;
-export type CodexStopHookInput = z.infer<typeof CodexStopHookInputSchema>;
+export type UserPromptSubmitInput = z.infer<typeof UserPromptSubmitInputSchema>;
+export type StopHookInput = z.infer<typeof StopHookInputSchema>;

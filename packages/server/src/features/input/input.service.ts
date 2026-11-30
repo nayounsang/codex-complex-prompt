@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { encodeServerMessage, type ServerMessage } from '@codex-complex-prompt/protocol';
+import { encodeServerMessage, type ServerMessage } from '@complex-prompt/protocol';
 import { omitBy } from 'es-toolkit';
 import type { WebSocket } from 'ws';
 

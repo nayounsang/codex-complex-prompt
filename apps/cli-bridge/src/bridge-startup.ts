@@ -2,16 +2,13 @@ import { existsSync } from 'node:fs';
 import { rename, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import open from 'open';
-import {
-  startLocalBridgeServer,
-  type RunningLocalBridgeServer,
-} from '@codex-complex-prompt/server';
+import { startLocalBridgeServer, type RunningLocalBridgeServer } from '@complex-prompt/server';
 import {
   CodexSessionInputAdapter,
   type CodexSessionInput,
   type CodexSessionInputContext,
 } from './features/input/adapters/codex-session-input.js';
-import type { FeedbackModelCatalogEntry } from '@codex-complex-prompt/protocol';
+import type { FeedbackModelCatalogEntry } from '@complex-prompt/protocol';
 import { codexProvider } from './features/providers/codex/codex-provider.js';
 import { createProjectAttachmentStore } from './features/attachments/project-attachments.js';
 import { createProjectTemplateStore } from './features/templates/storage/project-templates.js';

@@ -17,7 +17,7 @@ const npmCli = join(
   'bin',
   'npm-cli.js',
 );
-const temporaryDir = await mkdtemp(join(tmpdir(), 'codex-complex-prompt-pack-'));
+const temporaryDir = await mkdtemp(join(tmpdir(), 'complex-prompt-pack-'));
 
 try {
   const { stdout } = await execFileAsync(
@@ -44,7 +44,7 @@ try {
       cwd: temporaryDir,
     },
   );
-  const packageRoot = join(temporaryDir, 'node_modules/@codex-complex-prompt/cli-bridge');
+  const packageRoot = join(temporaryDir, 'node_modules/@complex-prompt/cli-bridge');
   const packageJson = JSON.parse(await readFile(join(packageRoot, 'package.json'), 'utf8')) as {
     bin?: Record<string, string>;
     dependencies?: Record<string, string>;
@@ -54,7 +54,7 @@ try {
     throw new Error('Installed tarball did not expose the complex-prompt executable.');
   }
   const webIndex = await readFile(join(packageRoot, 'web/dist/index.html'), 'utf8');
-  if (!webIndex.includes('Codex')) {
+  if (!webIndex.includes('Complex Prompt')) {
     throw new Error('Installed tarball did not include the packaged web UI.');
   }
   const installedBundle = await readFile(join(packageRoot, 'dist/index.js'), 'utf8');
@@ -131,7 +131,7 @@ try {
     try {
       const response = await fetch(bridge.server.url);
       const body = await response.text();
-      if (response.status !== 200 || !body.includes('Codex')) {
+      if (response.status !== 200 || !body.includes('Complex Prompt')) {
         throw new Error('Installed Nest server returned an unexpected response.');
       }
     } finally {

@@ -1,4 +1,4 @@
-import { MERMAID_UI_REPLACEMENT_MODEL } from '@codex-complex-prompt/milkdown-plugins/shared';
+import { MERMAID_UI_REPLACEMENT_MODEL } from '@complex-prompt/milkdown-plugins/shared';
 
 export const MARKDOWN_UI_REPLACEMENT_MODEL = {
   drawing: {

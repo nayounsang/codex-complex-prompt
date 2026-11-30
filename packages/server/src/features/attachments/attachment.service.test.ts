@@ -1,4 +1,4 @@
-import { AttachmentTooLargeError } from '@codex-complex-prompt/protocol';
+import { AttachmentTooLargeError } from '@complex-prompt/protocol';
 import { describe, expect, it } from 'vitest';
 import WebSocket from 'ws';
 import { startLocalBridgeServer, type AttachmentStore } from '../../index.js';

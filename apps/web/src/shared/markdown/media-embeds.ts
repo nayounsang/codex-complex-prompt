@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-import { getMediaMimeType } from '@codex-complex-prompt/milkdown-plugins/media/core';
+import { getMediaMimeType } from '@complex-prompt/milkdown-plugins/media/core';
 import { MARKDOWN_UI_REPLACEMENT_MODEL } from './ui-replacements.js';
 
 export interface MediaEmbedTarget {

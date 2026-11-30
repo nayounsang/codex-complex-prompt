@@ -3,7 +3,7 @@ import {
   AttachmentValidationError,
   MAX_ATTACHMENT_IMAGE_BYTES,
   MAX_ATTACHMENT_VIDEO_BYTES,
-} from '@codex-complex-prompt/protocol';
+} from '@complex-prompt/protocol';
 import { detectXml } from '@file-type/xml';
 import { FileTypeParser } from 'file-type';
 import mime from 'mime';

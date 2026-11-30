@@ -2,7 +2,7 @@ import type { FeedbackAnnotation } from '../../features/feedback/model/feedback-
 import { ModeTabs } from './ModeTabs.js';
 import { PromptActions } from './PromptActions.js';
 import { TemplateManager } from '../../features/templates/components/TemplateManager.js';
-import type { PromptTemplate } from '@codex-complex-prompt/protocol';
+import type { PromptTemplate } from '@complex-prompt/protocol';
 
 interface PromptHeaderProps {
   readonly mode: 'edit' | 'feedback';

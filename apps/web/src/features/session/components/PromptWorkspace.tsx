@@ -1,7 +1,7 @@
 import { type RefObject, type SyntheticEvent, useCallback, useRef, useState } from 'react';
 import { Button } from '@base-ui/react/button';
-import type { FeedbackSubagentContext } from '@codex-complex-prompt/protocol';
-import { countPromptCharacters, MAX_PROMPT_LENGTH } from '@codex-complex-prompt/protocol';
+import type { FeedbackSubagentContext } from '@complex-prompt/protocol';
+import { countPromptCharacters, MAX_PROMPT_LENGTH } from '@complex-prompt/protocol';
 
 import { useBridgeSessionContext } from '../hooks/bridge-session/useBridgeSessionContext.js';
 import type { BridgeSessionActions } from '../hooks/bridge-session/bridge-session-types.js';
