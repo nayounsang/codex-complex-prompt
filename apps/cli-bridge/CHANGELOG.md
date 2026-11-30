@@ -1,5 +1,12 @@
 # @complex-prompt/cli-bridge
 
+## 1.0.1
+
+### Patch Changes
+
+- 0966112: Recognize Codex Desktop skill mentions when opening the prompt editor.
+- 8694c5f: Run installed hooks with the absolute path of the Node.js executable that ran `hook install` instead of relying on the `#!/usr/bin/env node` shebang. Hooks now work when a desktop app, such as the Code tab of the Claude desktop app, starts them without the interactive shell `PATH`.
+
 ## 1.0.0
 
 ### Major Changes
