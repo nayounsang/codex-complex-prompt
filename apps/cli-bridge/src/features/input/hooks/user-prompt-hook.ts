@@ -39,7 +39,8 @@ interface BrowserPromptSubmission extends FeedbackSubagentContext {
   readonly mode: PromptSubmitMode;
 }
 
-const COMPLEX_PROMPT_INVOCATION = /^\s*(?:\$|\/)complex-prompt(?:\s|$)/;
+const COMPLEX_PROMPT_INVOCATION =
+  /^\s*(?:(?:\$|\/)complex-prompt|\[\$complex-prompt\]\([^\n)]+\))(?=\s|$)\s*/;
 
 export function parseUserPromptHookInput(rawInput: string): UserPromptSubmitInput {
   if (rawInput.trim() === '') throw new Error('UserPromptSubmit hook input is empty.');

@@ -56,9 +56,12 @@ describe('Codex UserPromptSubmit 훅 어댑터', () => {
     expect(result).toEqual({ continue: true });
   });
 
-  it('/complex-prompt 호출도 브라우저 명령으로 연결한다', async () => {
+  it.each([
+    '/complex-prompt',
+    '[$complex-prompt](/Users/test/.codex/skills/complex-prompt/SKILL.md)',
+  ])('%s 호출을 브라우저 명령으로 연결한다', async (invocation) => {
     let browserUrl: string | undefined;
-    const resultPromise = runUserPromptHook(JSON.stringify({ prompt: '/complex-prompt 요청' }), {
+    const resultPromise = runUserPromptHook(JSON.stringify({ prompt: `${invocation} 요청` }), {
       timeoutMs: 2_000,
       bridgeOptions: {
         openBrowser: (url) => {
